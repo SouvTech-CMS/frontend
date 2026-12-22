@@ -1,10 +1,5 @@
-import {
-  ActionMeta,
-  ChakraStylesConfig,
-  GroupBase,
-  Select,
-  SingleValue,
-} from "chakra-react-select"
+import { ActionMeta, Select, SingleValue } from "chakra-react-select"
+import { compactSelectStyles } from "component/select/compactSelectStyles"
 import { useUserContext } from "context/user"
 import { FC } from "react"
 import { SelectOption } from "type/selectOption"
@@ -17,33 +12,19 @@ interface ShopFilterProps {
   isFullWidth?: boolean
 }
 
-const styles: ChakraStylesConfig<
-  SelectOption,
-  false,
-  GroupBase<SelectOption>
-> = {
-  container: (provided) => ({
-    ...provided,
-    width: "fit-content",
-  }),
-  menu: (provided) => ({
-    ...provided,
-    width: "fit-content",
-  }),
-}
-
 export const ShopFilter: FC<ShopFilterProps> = (props) => {
   const { handleShopSelect, isFullWidth } = props
 
   const { userShops, isLoadingCurrentUser } = useUserContext()
 
   return (
-    <Select<SelectOption, false, GroupBase<SelectOption>>
+    <Select<SelectOption>
       chakraStyles={{
-        ...styles,
-        container: (provided) => ({
+        ...(!isFullWidth && compactSelectStyles),
+        clearIndicator: (provided) => ({ ...provided, marginRight: 0 }),
+        dropdownIndicator: (provided, { hasValue }) => ({
           ...provided,
-          width: isFullWidth ? "full" : "fit-content",
+          marginLeft: hasValue ? 0 : provided.marginLeft,
         }),
       }}
       placeholder="All shops"

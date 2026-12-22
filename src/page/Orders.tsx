@@ -23,8 +23,7 @@ import { WithId } from "type/withId"
 export const Orders = (props: PageProps) => {
   const { guideNotionPageId } = props
 
-  const { currentPage, setCurrentPage, resetCurrentPage, offset, setOffset } =
-    usePagination()
+  const { currentPage, setCurrentPage, resetCurrentPage } = usePagination()
   const { rowsPerPageCount } = usePaginationContext()
   const { selectedShopId, handleShopSelect } = useShopFilter()
   const { sortDirection, sortField, searchFilter } =
@@ -37,20 +36,22 @@ export const Orders = (props: PageProps) => {
     ? getAllNoneGoodOrders
     : getAllOrders
 
+  const params = {
+    limit: rowsPerPageCount,
+    offset: currentPage * rowsPerPageCount,
+    shopId: selectedShopId,
+    sortDirection,
+    sortField,
+    searchFilter,
+  }
   const {
     data: ordersResponse,
     isLoading,
-    refetch,
     isRefetching,
-  } = useQuery<ApiResponse<WithId<Order>[]>>("ordersResponse", () =>
-    ordersRequestFunc({
-      limit: rowsPerPageCount,
-      offset,
-      shopId: selectedShopId,
-      sortDirection,
-      sortField,
-      searchFilter,
-    }),
+  } = useQuery<ApiResponse<WithId<Order>[]>>(
+    ["ordersResponse", isShowNoneGoodOrders, params],
+    () => ordersRequestFunc(params),
+    { keepPreviousData: true },
   )
   const ordersCount = ordersResponse?.count
   const ordersList = ordersResponse?.result
@@ -59,15 +60,9 @@ export const Orders = (props: PageProps) => {
   const isShopSelected = selectedShopId > 0
 
   useEffect(() => {
-    const newOffset = currentPage * rowsPerPageCount
-    setOffset(newOffset)
-  }, [setOffset, currentPage, rowsPerPageCount])
-
-  useEffect(() => {
-    refetch()
+    setCurrentPage(0)
   }, [
-    refetch,
-    offset,
+    setCurrentPage,
     rowsPerPageCount,
     selectedShopId,
     isShowNoneGoodOrders,
@@ -84,7 +79,12 @@ export const Orders = (props: PageProps) => {
 
       {isOrdersExist && (
         <Container>
-          <Flex w="full" justifyContent="space-between">
+          <Flex
+            w="full"
+            justifyContent="space-between"
+            alignItems="flex-start"
+            gap={2}
+          >
             <OrdersFilters
               handleShopSelect={handleShopSelect}
               isShowNoneGoodOrders={isShowNoneGoodOrders}
