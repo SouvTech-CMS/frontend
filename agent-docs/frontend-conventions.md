@@ -20,7 +20,7 @@
 - Даты приходят строками: `order.date` как `d.M.yyyy`, остальное ISO. Инструменты —
   `util/formatting.ts` (`dateAsStringToDate(str, isUTC)`, `formatDate`, `stringToDate`,
   `dateToDateAsString`, `timestampToDate`…) и `util/dates.ts`. Бэкенд хранит UTC, клиент в
-  America/Chicago; целевой формат для клиента `MM/DD/YYYY`, 12-часовое время (CMS-задача).
+  America/Chicago; целевой формат для клиента `MM/DD/YYYY`, 12-часовое время.
 - `WithId<T>` вместо `id` в базовых типах; `ApiRequest<Filter>`/`ApiResponse<T>` для запросов.
 - Пагинация: `INITIAL_ROWS_PER_PAGE=10`, варианты `[10, 50, 100]`, `TICKETS_PER_PAGE=20`
   (`constant/tables.ts`); `offset = currentPage * rowsPerPageCount`.
