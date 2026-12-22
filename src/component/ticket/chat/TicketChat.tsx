@@ -1,12 +1,11 @@
-import { Flex, Text } from "@chakra-ui/react"
+import { Divider, Flex, Text } from "@chakra-ui/react"
 import { LoadingPage } from "component/page/LoadingPage"
 import { TicketChatMessage } from "component/ticket/chat/TicketChatMessage"
 import { TicketChatMessageInput } from "component/ticket/chat/TicketChatMessageInput"
 import { useTicketsContext } from "context/tickets"
 import { useUserPermissions } from "hook/useUserPermissions"
-import { FC, useEffect, useRef } from "react"
-import { TicketMessageWithSender } from "type/ticket/ticketMessage"
-import { WithId } from "type/withId"
+import { FC, Fragment, useEffect, useRef } from "react"
+import { formatTicketTime } from "util/ticketTime"
 
 interface TicketChatProps {
   isReadOnly?: boolean
@@ -14,15 +13,9 @@ interface TicketChatProps {
 
 export const TicketChat: FC<TicketChatProps> = (props) => {
   const { isReadOnly } = props
-
   const { canSendTicketMessages } = useUserPermissions()
-  const {
-    openedTicket,
-    openedTicketMessages,
-    isMessagesExists,
-    isLoadingMessages,
-  } = useTicketsContext()
-
+  const { openedTicket, openedTicketMessages, isLoadingMessages } =
+    useTicketsContext()
   const messagesContainerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -32,7 +25,7 @@ export const TicketChat: FC<TicketChatProps> = (props) => {
         behavior: "smooth",
       })
     }
-  }, [openedTicketMessages])
+  }, [openedTicket?.id, openedTicketMessages])
 
   if (!openedTicket) {
     return (
@@ -44,46 +37,61 @@ export const TicketChat: FC<TicketChatProps> = (props) => {
     )
   }
 
-  const description = openedTicket.description
-  const openedAt = openedTicket.opened_at
-  const openedBy = openedTicket.opened_by
-
-  const initialProblemMessage: WithId<TicketMessageWithSender> = {
-    id: NaN,
-    ticket_id: NaN,
-    content: description,
-    sent_at: openedAt,
-    sent_by: NaN,
-    user: openedBy,
-  }
+  const messages = [
+    {
+      id: `initial-${openedTicket.id}`,
+      ticket_id: openedTicket.id,
+      content: openedTicket.description,
+      sent_at: openedTicket.opened_at,
+      sent_by: openedTicket.user_id,
+      user: openedTicket.opened_by,
+      is_important: openedTicket.is_important,
+      attachments: openedTicket.attachments,
+    },
+    ...(openedTicketMessages || []),
+  ]
+  const times = messages.map((message) => formatTicketTime(message.sent_at))
 
   return (
     <Flex h="full" w="full" direction="column">
       <Flex
         ref={messagesContainerRef}
-        maxH="full"
+        flex={1}
+        minH={0}
         w="full"
         direction="column"
         overflowY="auto"
-        px={5}
+        px={4}
         py={5}
         gap={3}
       >
-        {!isMessagesExists && isLoadingMessages && <LoadingPage />}
-
-        <TicketChatMessage messageWithSender={initialProblemMessage} />
-
-        {isMessagesExists && !isLoadingMessages && (
-          <>
-            {/* Messages */}
-            {openedTicketMessages?.map((message, index) => (
-              <TicketChatMessage key={index} messageWithSender={message} />
-            ))}
-          </>
-        )}
+        {isLoadingMessages && <LoadingPage />}
+        {messages.map((message, index) => {
+          const { date, time } = times[index]
+          return (
+            <Fragment key={message.id}>
+              {date && date !== times[index - 1]?.date && (
+                <Flex gap={2} align="center" mt={index ? 3 : 0} mb={3}>
+                  <Divider borderColor="gray.400" />
+                  <Text fontSize="xs" fontWeight="medium" color="gray.600">
+                    {date}
+                  </Text>
+                  <Divider borderColor="gray.400" />
+                </Flex>
+              )}
+              <TicketChatMessage
+                messageWithSender={message}
+                date={date}
+                time={time}
+              />
+            </Fragment>
+          )
+        })}
       </Flex>
 
-      {!isReadOnly && canSendTicketMessages && <TicketChatMessageInput />}
+      {!isReadOnly && canSendTicketMessages && (
+        <TicketChatMessageInput key={openedTicket.id} />
+      )}
     </Flex>
   )
 }

@@ -1,19 +1,28 @@
-import { Flex, Grid } from "@chakra-ui/react"
+import { Button, Flex, Grid } from "@chakra-ui/react"
 import { ShelfBadge } from "component/badge/ShelfBadge"
 import { ShopBadge } from "component/badge/ShopBadge"
 import { SKUBadge } from "component/badge/SKUBadge"
+import { StorageGoodPhotoPicker } from "component/storageGood/StorageGoodPhotoPicker"
 import { StorageGoodPropertyRow } from "component/storageGood/StorageGoodPropertyRow"
-import { FC } from "react"
+import { useUserPermissions } from "hook/useUserPermissions"
+import { FC, useState } from "react"
+import { useStorageGoodPhotoMutation } from "service/storage/storageGood"
 import { FullStorageGood } from "type/storage/storageGood"
+import { WithId } from "type/withId"
+import { formatNumber } from "util/formatting"
 
 interface StorageGoodPropertiesProps {
-  storageGood: FullStorageGood
+  storageGood: WithId<FullStorageGood>
 }
 
 export const StorageGoodProperties: FC<StorageGoodPropertiesProps> = (
   props,
 ) => {
   const { storageGood } = props
+
+  const { canEditStorage } = useUserPermissions()
+  const [photo, setPhoto] = useState<File>()
+  const photoMutation = useStorageGoodPhotoMutation()
 
   const shops = storageGood.shops
   const shelves = storageGood.shelf
@@ -29,10 +38,38 @@ export const StorageGoodProperties: FC<StorageGoodPropertiesProps> = (
       name: "Name",
       value: storageGood.name,
     },
+    {
+      name: "Photo",
+      value: (
+        <Flex direction="column" gap={2}>
+          <StorageGoodPhotoPicker
+            good={storageGood}
+            file={photo}
+            onChange={setPhoto}
+            isDisabled={photoMutation.isLoading}
+          />
+          {photo && canEditStorage && (
+            <Button
+              w="fit-content"
+              size="sm"
+              isLoading={photoMutation.isLoading}
+              onClick={() =>
+                photoMutation.mutate(
+                  { id: storageGood.id, file: photo },
+                  { onSuccess: () => setPhoto(undefined) },
+                )
+              }
+            >
+              Save photo
+            </Button>
+          )}
+        </Flex>
+      ),
+    },
     // Quantity
     {
       name: "Quantity",
-      value: storageGood.quantity,
+      value: formatNumber(storageGood.quantity),
     },
     // Description
     {

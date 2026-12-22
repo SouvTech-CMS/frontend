@@ -37,6 +37,7 @@ export type OrderWithDetailedGoods = Order & {
   goods: WithId<GoodWithDetailedStorageGoods>[]
   goods_in_order: WithId<GoodDetails>[]
   ticket?: WithId<FullTicket>
+  has_ticket_comments: boolean
 }
 
 export type OrderSearchFilter = WithId<Order> & {

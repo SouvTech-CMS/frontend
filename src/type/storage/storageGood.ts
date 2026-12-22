@@ -9,6 +9,7 @@ import { StorageGoodDefect } from "type/storage/storageGoodDefect"
 import { WithId } from "type/withId"
 
 export type StorageGood = {
+  photo_id?: string | null
   uniquename: string
   name: string
   quantity: number
@@ -58,7 +59,7 @@ export type StorageGoodInGood = {
   storage_good_id: number
   good_id: number
   in_good_quantity: number
-  storage_good: StorageGoodForProcessing
+  storage_good: WithId<StorageGoodForProcessing>
 }
 
 export type StorageGoodWithQuantityColor = StorageGood & {

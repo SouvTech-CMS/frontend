@@ -19,7 +19,7 @@ import {
   useState,
 } from "react"
 import { FiEye, FiEyeOff, FiLock, FiUser } from "react-icons/fi"
-import { useLocation, useNavigate } from "react-router-dom"
+import { Path, useLocation, useNavigate } from "react-router-dom"
 import { notify } from "util/toasts"
 
 export const Auth = () => {
@@ -39,8 +39,7 @@ export const Auth = () => {
   const passwordVisibilityIcon = isPasswordVisible ? <FiEyeOff /> : <FiEye />
   const isSubmitBtnDisabled = !username || !password || isError || isLoading
 
-  const fromPage =
-    (location.state as { from: { pathname: string } })?.from?.pathname || "/"
+  const fromPage = (location.state as { from?: Path })?.from ?? "/"
 
   const handleUsernameChange = (e: ChangeEvent<HTMLInputElement>) => {
     const username = e.target.value.replaceAll(" ", "").trim()
@@ -66,7 +65,7 @@ export const Auth = () => {
       try {
         await signIn(username, password)
 
-        navigate(fromPage)
+        navigate(fromPage, { replace: true })
       } catch (e) {
         if (e instanceof AxiosError) {
           if (e.response?.status === 401) {

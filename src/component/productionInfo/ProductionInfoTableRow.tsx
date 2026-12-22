@@ -5,6 +5,7 @@ import { ShelfBadge } from "component/badge/ShelfBadge"
 import { TableTdSkeleton } from "component/customTable/TableTdSkeleton"
 import { ProductionInfoModal } from "component/productionInfo/ProductionInfoModal"
 import { ProductionInfoTableRowMenu } from "component/productionInfo/ProductionInfoTableRowMenu"
+import { StorageGoodPhotoCell } from "component/storageGood/StorageGoodPhotoCell"
 import { useUserContext } from "context/user"
 import { useCommentInput } from "hook/useCommentInput"
 import { useUserPermissions } from "hook/useUserPermissions"
@@ -16,7 +17,7 @@ import { StorageActualInfo } from "type/storage/storage"
 import { FullStorageGoodWithProductionInfo } from "type/storage/storageGood"
 import { TableColumn } from "type/tableColumn"
 import { WithId } from "type/withId"
-import { numberWithCurrency, roundNumber } from "util/formatting"
+import { formatNumber, numberWithCurrency, roundNumber } from "util/formatting"
 
 interface ProductionInfoTableRowProps {
   accessibleColumns: (TableColumn | null)[]
@@ -50,7 +51,7 @@ export const ProductionInfoTableRow: FC<ProductionInfoTableRowProps> = (
   } = useDisclosure()
 
   const accessibleParamColumns = accessibleColumns.filter(
-    (column) => !column?.isMain,
+    (column) => column && !column.isMain,
   )
 
   const filteredProductionInfo = filterAccessibleParams<ProductionInfo>(
@@ -91,6 +92,8 @@ export const ProductionInfoTableRow: FC<ProductionInfoTableRowProps> = (
           <Text>{good.id}</Text>
         </Td>
 
+        <StorageGoodPhotoCell good={good} />
+
         {/* SKU Segment Badge  */}
         <Td>
           <SKUBadge sku={good.uniquename} />
@@ -103,7 +106,7 @@ export const ProductionInfoTableRow: FC<ProductionInfoTableRowProps> = (
 
         {/* Total Quantity */}
         <Td>
-          <Text>{goodTotalQuantity}</Text>
+          <Text>{formatNumber(goodTotalQuantity)}</Text>
         </Td>
 
         {/* Prime Cost */}
@@ -135,7 +138,9 @@ export const ProductionInfoTableRow: FC<ProductionInfoTableRowProps> = (
 
           return (
             <Td key={index} w="fit-content">
-              <Text w="fit-content">{filteredProductionInfo[param]}</Text>
+              <Text w="fit-content">
+                {formatNumber(filteredProductionInfo[param])}
+              </Text>
             </Td>
           )
         })}

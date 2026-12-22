@@ -54,9 +54,10 @@ export const ProcessingOrderDetails: FC<ProcessingOrderDetailsProps> = (
       >
         {isGoodsExist && isGoodsDetailsExist && (
           <>
-            {goodsDetailesList?.map((details, index) => (
+            {goodsDetailesList?.map((details) => (
               <ProcessingGood
-                key={index}
+                key={details.id}
+                hasTicketComments={order?.has_ticket_comments !== false}
                 goodsList={goodsList}
                 goodDetails={details}
               />

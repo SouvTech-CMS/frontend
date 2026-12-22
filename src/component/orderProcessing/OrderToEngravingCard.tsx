@@ -22,7 +22,7 @@ import {
 } from "type/engraver/processingOrder"
 import { Order } from "type/order/order"
 import { WithId } from "type/withId"
-import { formatDate, stringToDate } from "util/formatting"
+import { formatDate, formatNumber, stringToDate } from "util/formatting"
 import { notify } from "util/toasts"
 
 interface OrderToEngravingCardProps {
@@ -142,7 +142,7 @@ export const OrderToEngravingCard: FC<OrderToEngravingCardProps> = (props) => {
         <Flex w="full" direction="column" fontSize="lg" gap={2}>
           <Text>Date: {formatDate(date)}</Text>
 
-          <Text>Items Quantity: {quantity}</Text>
+          <Text>Items Quantity: {formatNumber(quantity)}</Text>
         </Flex>
       </CardBody>
 

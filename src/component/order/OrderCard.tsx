@@ -18,7 +18,12 @@ import { Link } from "react-router-dom"
 import { Order } from "type/order/order"
 import { Shop } from "type/shop"
 import { WithId } from "type/withId"
-import { numberWithCurrency, roundNumber, stringToDate } from "util/formatting"
+import {
+  formatNumber,
+  numberWithCurrency,
+  roundNumber,
+  stringToDate,
+} from "util/formatting"
 
 interface OrderCardProps {
   order: WithId<Order>
@@ -76,7 +81,7 @@ export const OrderCard: FC<OrderCardProps> = (props) => {
               Quantity:
             </Text>
 
-            <Text>{quantity}</Text>
+            <Text>{formatNumber(quantity)}</Text>
           </Flex>
 
           {/* Profit */}
