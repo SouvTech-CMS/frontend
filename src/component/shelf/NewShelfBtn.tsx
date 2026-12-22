@@ -7,10 +7,11 @@ import { WithId } from "type/withId"
 
 interface NewShelfBtnProps {
   placement: WithId<ShelfPlacement>
+  placementsList: WithId<ShelfPlacement>[]
 }
 
 export const NewShelfBtn: FC<NewShelfBtnProps> = (props) => {
-  const { placement } = props
+  const { placement, placementsList } = props
 
   const {
     isOpen: isShelfCreateModalOpen,
@@ -22,12 +23,14 @@ export const NewShelfBtn: FC<NewShelfBtnProps> = (props) => {
     <>
       <Button
         w="full"
-        bgColor="gray.100"
-        variant="newCard"
+        h={14}
+        variant="outline"
+        border="2px dashed"
+        borderColor="gray.300"
+        color="gray.600"
         fontSize="lg"
         fontWeight="bold"
         borderRadius={10}
-        py={7}
         leftIcon={<FiPlus />}
         onClick={onShelfCreateModalOpen}
       >
@@ -36,6 +39,7 @@ export const NewShelfBtn: FC<NewShelfBtnProps> = (props) => {
 
       <ShelfModal
         placement={placement}
+        placementsList={placementsList}
         isOpen={isShelfCreateModalOpen}
         onClose={onShelfCreateModalClose}
       />

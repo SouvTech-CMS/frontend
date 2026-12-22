@@ -1,4 +1,4 @@
-import { Flex, Tab, Text, useDisclosure } from "@chakra-ui/react"
+import { Box, Flex, Tab, Text, useDisclosure } from "@chakra-ui/react"
 import { PlacementDeleteModal } from "component/shelfPlacement/PlacementDeleteModal"
 import { PlacementModal } from "component/shelfPlacement/PlacementModal"
 import { PlacementTabMenu } from "component/shelfPlacement/PlacementTabMenu"
@@ -28,25 +28,29 @@ export const PlacementTab: FC<PlacementTabProps> = (props) => {
 
   return (
     <>
-      <Tab
-        w="full"
-        fontWeight="bold"
-        border="none"
-        borderRadius={10}
-        whiteSpace="nowrap"
-        pr={1}
-      >
-        <Flex w="full" direction="row" alignItems="center" gap={2}>
+      <Flex position="relative" flex="1 0 auto" alignItems="center">
+        <Tab
+          h={12}
+          w="full"
+          mb={0}
+          fontWeight="bold"
+          border="none"
+          borderRadius={10}
+          whiteSpace="nowrap"
+          pr={11}
+          justifyContent="flex-start"
+        >
           <Text fontSize="lg">
             {placement.name} ({placement.name_hash})
           </Text>
-
+        </Tab>
+        <Box position="absolute" right={1}>
           <PlacementTabMenu
             onEdit={onPlacementUpdateModalOpen}
             onDelete={onPlacementDeleteModalOpen}
           />
-        </Flex>
-      </Tab>
+        </Box>
+      </Flex>
 
       {/* Modals */}
       <>

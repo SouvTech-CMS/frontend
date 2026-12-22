@@ -162,7 +162,7 @@ export const PlacementModal: FC<PlacementModalProps> = (props) => {
               <Input
                 as={Textarea}
                 placeholder="Description"
-                value={placement.description}
+                value={placement.description ?? ""}
                 type="text"
                 onChange={(e) => {
                   const value = e.target.value
