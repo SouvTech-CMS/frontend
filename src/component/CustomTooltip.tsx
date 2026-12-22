@@ -57,8 +57,7 @@ export const CustomTooltip: FCC<CustomTooltipProps> = (props) => {
       placement={placement}
       hasArrow
     >
-      {/*//! Wrap in Text to fix positioning */}
-      <Text h="fit-content" w="fit-content">
+      <Text as="div" h="fit-content" w="fit-content">
         {children}
       </Text>
     </Tooltip>

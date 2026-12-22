@@ -5,6 +5,7 @@ import { useUserPermissions } from "hook/useUserPermissions"
 import { FC } from "react"
 import { FiPlus } from "react-icons/fi"
 import { RoleWithPermissions } from "type/role/role"
+import { formatNumber } from "util/formatting"
 
 interface RolesListProps {
   roles: RoleWithPermissions[]
@@ -44,7 +45,7 @@ export const RolesList: FC<RolesListProps> = (props) => {
               colorScheme={isSelected ? "whiteAlpha" : "gray"}
               title="Employees"
             >
-              {getEmployeesCount(role.id)}
+              {formatNumber(getEmployeesCount(role.id))}
             </Badge>
           </Button>
         )

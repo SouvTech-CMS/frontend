@@ -31,15 +31,14 @@ export const PurchasesTableStatusColumn: FC<PurchasesTableStatusColumnProps> = (
     : purchasesList
 
   return (
-    <Accordion w="full" allowMultiple>
+    <Accordion w="full" display="flex" allowMultiple>
       <Flex
         w="full"
         direction="column"
         bgColor="gray.100"
-        px={5}
-        py={4}
+        p={3}
         borderRadius={10}
-        gap={5}
+        gap={3}
       >
         <Flex>
           <Heading size="md">{titleCase(status)}</Heading>

@@ -63,6 +63,15 @@ export const roundNumber = (num?: number, fractionDigits: number = 2) => {
   return roundedNum
 }
 
+export const formatNumber = (value?: number | string | null) => {
+  const text = String(value ?? "")
+  const parts = text.match(/^([+-]?\d+)((?:\.\d+)?%?)$/)
+  if (!parts) return text
+
+  const [, integer, suffix] = parts
+  return integer.replace(/\B(?=(\d{3})+$)/g, " ") + suffix
+}
+
 export const numberWithCurrency = (
   num?: number,
   currencyChar: string = "$",
@@ -71,10 +80,8 @@ export const numberWithCurrency = (
     return
   }
 
-  if (num > 0) {
-    return `${currencyChar}${num}`
-  }
-  return `-${currencyChar}${Math.abs(num)}`
+  const sign = num < 0 ? "-" : ""
+  return `${sign}${currencyChar}${formatNumber(Math.abs(num))}`
 }
 
 export const timestampToDate = (timestamp: number = 0) => {

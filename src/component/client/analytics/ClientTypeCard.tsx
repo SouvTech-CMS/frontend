@@ -38,7 +38,7 @@ export const ClientTypeCard: FC<ClientTypeCardProps> = (props) => {
 
   return (
     <>
-      <Container p={4} gap={2}>
+      <Container p={4} gap={2} alignSelf="stretch">
         {/* Name */}
         <Heading size="md">{name} Clients</Heading>
 
@@ -70,6 +70,7 @@ export const ClientTypeCard: FC<ClientTypeCardProps> = (props) => {
         {/* Modal Btn */}
         <Button
           w="full"
+          mt="auto"
           variant="ghost"
           colorScheme="blue"
           onClick={onAnalyticsModalOpen}

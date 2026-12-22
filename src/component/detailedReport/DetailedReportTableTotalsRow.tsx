@@ -1,7 +1,7 @@
 import { Td, Text, Tr } from "@chakra-ui/react"
 import { FC } from "react"
 import { GoodReport } from "type/detailedReport/detailedReport"
-import { numberWithCurrency, roundNumber } from "util/formatting"
+import { formatNumber, numberWithCurrency, roundNumber } from "util/formatting"
 import { countTotalParamSum } from "util/storage"
 
 interface DetailedReportTableTotalsRowProps {
@@ -23,7 +23,7 @@ export const DetailedReportTableTotalsRow: FC<
       {/* QTU Sold */}
       <Td>
         <Text fontWeight="bold">
-          {countTotalParamSum(goodsReports, "quantity_sold")}
+          {formatNumber(countTotalParamSum(goodsReports, "quantity_sold"))}
         </Text>
       </Td>
 

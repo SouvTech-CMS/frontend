@@ -4,6 +4,7 @@ import { MarketplaceOrderLink } from "component/order/MarketplaceOrderLink"
 import { FC } from "react"
 import { ClientWithOrders } from "type/client/client"
 import { WithId } from "type/withId"
+import { formatNumber } from "util/formatting"
 
 interface ClientCardProps {
   clientWithOrders: WithId<ClientWithOrders>
@@ -50,7 +51,7 @@ export const ClientCard: FC<ClientCardProps> = (props) => {
               ml={2}
               whiteSpace="nowrap"
             >
-              {ordersCount} orders
+              {formatNumber(ordersCount)} orders
             </Text>
           </Text>
         </Flex>

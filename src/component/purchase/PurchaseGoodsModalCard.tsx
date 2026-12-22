@@ -18,7 +18,7 @@ import { FC } from "react"
 import { FiTrash2 } from "react-icons/fi"
 import { PurchaseGood } from "type/purchase/purchaseGood"
 import { WithId } from "type/withId"
-import { numberWithCurrency, roundNumber } from "util/formatting"
+import { formatNumber, numberWithCurrency, roundNumber } from "util/formatting"
 import { isGoodPartiallyInDelivery } from "util/purchaseGood"
 
 interface PurchaseGoodsModalCardProps {
@@ -85,7 +85,7 @@ export const PurchaseGoodsModalCard: FC<PurchaseGoodsModalCardProps> = (
                 <Badge fontSize="sm">
                   <Flex justifyContent="space-between" gap={2}>
                     <Text>Quantity:</Text>
-                    <Text>{good.quantity}</Text>
+                    <Text>{formatNumber(good.quantity)}</Text>
                   </Flex>
                 </Badge>
 
@@ -116,7 +116,7 @@ export const PurchaseGoodsModalCard: FC<PurchaseGoodsModalCardProps> = (
                       <Text>Discount: </Text>
                       <Text>
                         {isDiscountPercentage
-                          ? good.discount
+                          ? formatNumber(good.discount)
                           : numberWithCurrency(discountAsNumber)}
                       </Text>
                     </Flex>
@@ -128,7 +128,7 @@ export const PurchaseGoodsModalCard: FC<PurchaseGoodsModalCardProps> = (
                   <Badge fontSize="sm" colorScheme="purple">
                     <Flex justifyContent="space-between" gap={2}>
                       <Text>In Delivery: </Text>
-                      <Text>{good.in_delivery}</Text>
+                      <Text>{formatNumber(good.in_delivery)}</Text>
                     </Flex>
                   </Badge>
                 )}

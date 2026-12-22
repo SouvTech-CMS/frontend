@@ -29,7 +29,7 @@ export const PurchaseDeliveriesTable: FC = () => {
   }
 
   return (
-    <Flex w="full" direction="row" gap={10} overflowX="auto">
+    <Flex w="full" minH="full" gap={2}>
       {Object.values(PurchaseDeliveryStatus).map((status, index) => (
         <DeliveriesTableStatusColumn
           key={index}

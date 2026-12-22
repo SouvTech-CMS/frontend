@@ -6,6 +6,7 @@ import { FC, Fragment, useState } from "react"
 import { useQuery } from "react-query"
 import { Permission } from "type/role/permission"
 import { WithId } from "type/withId"
+import { formatNumber } from "util/formatting"
 import { getPermissionSections } from "util/permissionGroups"
 
 const ACTIONS = [
@@ -106,7 +107,7 @@ export const PermissionsGrid: FC<PermissionsGridProps> = (props) => {
                 colorScheme={isSelected ? "whiteAlpha" : "blue"}
                 visibility={checkedCount > 0 ? "visible" : "hidden"}
               >
-                {checkedCount}
+                {formatNumber(checkedCount)}
               </Badge>
             </Button>
           )

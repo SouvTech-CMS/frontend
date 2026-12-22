@@ -9,12 +9,13 @@ import { useQuery } from "react-query"
 import { useCustomTheme } from "theme"
 import { OrdersAnalyticsResponse } from "type/analytics/orders"
 import { OrderSearchFilter } from "type/order/order"
+import { formatChartCount } from "util/analytics"
 import { getColorsForItem } from "util/colors"
 import {
   getFirstCurrentMonthDateString,
   getLastCurrentMonthDateString,
 } from "util/dates"
-import { dateAsStringToDate, formatDate } from "util/formatting"
+import { dateAsStringToDate, formatDate, formatNumber } from "util/formatting"
 
 type LineChartData = ChartData<"line">
 type LineChartOptions = ChartOptions<"line">
@@ -26,6 +27,10 @@ const options: LineChartOptions = {
     intersect: false,
   },
   plugins: {
+    tooltip: {
+      itemSort: (a, b) => b.parsed.y - a.parsed.y,
+      callbacks: { label: formatChartCount },
+    },
     legend: {
       position: "right",
       align: "center",
@@ -39,6 +44,7 @@ const options: LineChartOptions = {
     y: {
       ticks: {
         stepSize: 1,
+        callback: formatNumber,
       },
     },
   },
@@ -79,6 +85,7 @@ export const OrdersPerDayChart: FC = () => {
       shop,
       count: report.reduce((sum, r) => sum + (r.count || 0), 0),
     }))
+    shopOrderCounts.sort((a, b) => b.count - a.count)
     const totalOrders = shopOrderCounts.reduce((sum, s) => sum + s.count, 0)
     return { shopOrderCounts, totalOrders }
   }, [ordersAnalytics])
@@ -91,7 +98,7 @@ export const OrdersPerDayChart: FC = () => {
           (sum, { report }) => sum + (report[idx]?.count || 0),
           0,
         ) || 0
-      return `${formatDate(dateAsStringToDate(label), true, false)} | Total: ${sumForDay}`
+      return `${formatDate(dateAsStringToDate(label), true, false)} | Total: ${formatNumber(sumForDay)}`
     }),
     datasets:
       ordersAnalytics?.data?.map(({ shop, report }) => {
@@ -159,9 +166,9 @@ export const OrdersPerDayChart: FC = () => {
 
         {/* Shop Orders Counts */}
         <Flex w="full" direction="column" gap={2}>
-          {shopOrderCounts.map(({ shop, count }, index) => (
+          {shopOrderCounts.map(({ shop, count }) => (
             <Flex
-              key={index}
+              key={shop.id}
               w="full"
               direction="row"
               alignItems="center"
@@ -175,7 +182,7 @@ export const OrdersPerDayChart: FC = () => {
               />
 
               <Text fontWeight="medium">
-                {shop.name}: {count}
+                {shop.name}: {formatNumber(count)}
               </Text>
             </Flex>
           ))}
@@ -183,7 +190,7 @@ export const OrdersPerDayChart: FC = () => {
           {/* Total Orders from All Shops */}
           <Flex w="full">
             <Text fontSize="lg" fontWeight="semibold">
-              Total: {totalOrders}
+              Total: {formatNumber(totalOrders)}
             </Text>
           </Flex>
         </Flex>

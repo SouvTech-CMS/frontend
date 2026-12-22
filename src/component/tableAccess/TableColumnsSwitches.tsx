@@ -2,6 +2,7 @@ import { Button, Flex, SimpleGrid, Switch, Text } from "@chakra-ui/react"
 import { GOODS_PRODUCTION_INFO_TABLE } from "constant/tables"
 import { FC } from "react"
 import { TableColumn } from "type/tableColumn"
+import { formatNumber } from "util/formatting"
 
 export const PRODUCTION_INFO_TABLE_NAME = "production_info"
 
@@ -52,7 +53,8 @@ export const TableColumnsSwitches: FC<TableColumnsSwitchesProps> = (props) => {
         <Flex direction="column">
           <Text fontWeight="semibold">Production Info</Text>
           <Text fontSize="sm" color="gray">
-            {visibleParams.length} of {OPTIONAL_COLUMNS.length} columns visible
+            {formatNumber(visibleParams.length)} of{" "}
+            {formatNumber(OPTIONAL_COLUMNS.length)} columns visible
           </Text>
         </Flex>
 

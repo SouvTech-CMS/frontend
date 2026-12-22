@@ -64,8 +64,8 @@ export const DetailedReports = (props: PageProps) => {
     <Page guideNotionPageId={guideNotionPageId}>
       <PageHeading title="Reports" isSearchHidden />
 
-      <Container>
-        <Flex w="full" direction="column" gap={5}>
+      <Container flex="1 0 auto">
+        <Flex flex={1} w="full" direction="column" gap={5}>
           <DetailedReportFilters
             selectedYear={selectedYear}
             setSelectedYear={setSelectedYear}
@@ -92,19 +92,11 @@ export const DetailedReports = (props: PageProps) => {
           )}
 
           {!isDetailedReportExist && !isLoading && (
-            <Page>
-              <Flex
-                h="full"
-                w="full"
-                justifyContent="center"
-                alignItems="center"
-                py={10}
-              >
-                <Text fontSize="xl" fontWeight="medium">
-                  Select year, month and shop to generate detailed report
-                </Text>
-              </Flex>
-            </Page>
+            <Flex flex={1} justifyContent="center" alignItems="center">
+              <Text fontSize="xl" fontWeight="medium" textAlign="center">
+                Select year, month and shop to generate detailed report
+              </Text>
+            </Flex>
           )}
         </Flex>
       </Container>
