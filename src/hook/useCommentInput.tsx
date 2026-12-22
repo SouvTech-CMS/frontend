@@ -26,7 +26,7 @@ export const useCommentInput = (props: useCommentInputProps) => {
   const { currentUser } = useUserContext()
   const userId = currentUser?.id
 
-  const { data: prevComment } = useQuery<WithId<Comment> | undefined>(
+  const { data: prevComment } = useQuery(
     ["comment", objectId, objectName],
     () => getCommentByObjNameAndId(objectId!, objectName),
     {
@@ -85,7 +85,7 @@ export const useCommentInput = (props: useCommentInputProps) => {
       await onCommentDelete()
     } else if (isPrevCommentExists && isCommentChanged) {
       await onCommentUpdate()
-    } else if (!isPrevCommentExists && isCommentChanged && objectId) {
+    } else if (!isPrevCommentExists && isCommentExists && objectId) {
       await onCommentCreate(objectId)
     }
     handleCommentClear()
