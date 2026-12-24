@@ -14,6 +14,7 @@ import {
   SingleValue,
 } from "chakra-react-select"
 import { ShelvesSelect } from "component/select/ShelvesSelect"
+import { StorageGoodPhoto } from "component/storageGood/StorageGoodPhoto"
 import { ChangeEvent, FC, useCallback, useEffect, useState } from "react"
 import { FiArrowRight, FiDollarSign, FiInbox, FiPackage } from "react-icons/fi"
 import { PurchaseDeliveryGood } from "type/purchaseDelivery/purchaseDeliveryGood"
@@ -119,6 +120,9 @@ export const GoodToStorageCard: FC<GoodToStorageCardProps> = (props) => {
               <FiArrowRight />
             </Flex>
 
+            {selectedStorageGood && (
+              <StorageGoodPhoto good={selectedStorageGood} />
+            )}
             {/* Storage Good Select */}
             <Select<SelectOption, false, GroupBase<SelectOption>>
               chakraStyles={selectStyles}

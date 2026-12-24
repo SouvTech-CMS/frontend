@@ -46,7 +46,10 @@ export const PlacementsTabsWithShelves: FC<PlacementsTabsWithShelvesProps> = (
           <TabPanel key={index} px={0}>
             <Container>
               <Flex w="full" overflowX="auto">
-                <PlacementTabContent placement={placement} />
+                <PlacementTabContent
+                  placement={placement}
+                  placementsList={placementsList}
+                />
               </Flex>
             </Container>
           </TabPanel>

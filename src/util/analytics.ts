@@ -1,3 +1,14 @@
+import { TooltipItem } from "chart.js"
+import { formatNumber } from "util/formatting"
+
+export const formatChartCount = ({
+  dataset,
+  parsed,
+}: TooltipItem<"line"> | TooltipItem<"pie">) => {
+  const count = typeof parsed === "number" ? parsed : parsed.y
+  return `${dataset.label}: ${formatNumber(count)}`
+}
+
 export const getIsIncreased = (
   value1?: number,
   value2?: number,

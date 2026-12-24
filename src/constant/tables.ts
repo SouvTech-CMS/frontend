@@ -6,9 +6,16 @@ export const ROWS_PER_PAGE_SELECT_VARIANTS = [10, 50, 100]
 
 export const TICKETS_PER_PAGE = 20
 
+const PHOTO_COLUMN: TableColumn = {
+  name: "Photo",
+  param: "photo_id",
+  isMain: true,
+}
+
 export const STORAGE_GOODS_TABLE_COLUMNS: (TableColumn | null)[] = [
   // { name: "", param: "quantity_color", isSearchable: false, isSortable: false },
   { name: "ID", param: "id", isSearchable: true, isSortable: true },
+  PHOTO_COLUMN,
   {
     name: "SKU segment",
     param: "uniquename",
@@ -163,6 +170,7 @@ export const GOODS_PRODUCTION_INFO_TABLE: (TableColumn | null)[] = [
     isSearchable: true,
     isSortable: true,
   },
+  PHOTO_COLUMN,
   {
     name: "SKU",
     param: "uniquename",

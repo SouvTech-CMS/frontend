@@ -1,15 +1,14 @@
 import { Flex, Text } from "@chakra-ui/react"
 import { UserAvatar } from "component/users/UserAvatar"
-import { useTicketsContext } from "context/tickets"
+import { useTicketLink, useTicketsContext } from "context/tickets"
 import { FC } from "react"
+import { useQueryClient } from "react-query"
+import { Link } from "react-router-dom"
 import { FullTicket } from "type/ticket/ticket"
 import { WithId } from "type/withId"
-import {
-  dateAsStringToDate,
-  formatDate,
-  formatTimeFromDate,
-  truncateText,
-} from "util/formatting"
+import { shortFileName } from "util/files"
+import { truncateText } from "util/formatting"
+import { formatTicketTime } from "util/ticketTime"
 
 interface TicketListItemProps {
   fullTicket: WithId<FullTicket>
@@ -18,23 +17,34 @@ interface TicketListItemProps {
 export const TicketListItem: FC<TicketListItemProps> = (props) => {
   const { fullTicket } = props
 
-  const { setOpenedTicket } = useTicketsContext()
+  const { openedTicketId } = useTicketsContext()
+  const getTicketLink = useTicketLink()
+  const queryClient = useQueryClient()
 
   const { order, opened_by, ...ticket } = fullTicket
 
+  const isSelected = openedTicketId === ticket.id
   const marketplaceOrderId = order.order_id
 
+  const attachment = ticket.attachments?.[0]
   const description = ticket.description
-  const openedAt = dateAsStringToDate(ticket.opened_at, true)
-
-  const isToday = openedAt?.toDateString() === new Date().toDateString()
+    ? truncateText(ticket.description)
+    : attachment?.media_type.startsWith("image/")
+      ? "Image"
+      : attachment && shortFileName(attachment.filename)
+  const { date, time } = formatTicketTime(ticket.opened_at)
+  const isToday = date === formatTicketTime(new Date().toISOString()).date
 
   const handleClick = () => {
-    setOpenedTicket(fullTicket)
+    queryClient.setQueryData(["ticket", ticket.id], fullTicket)
   }
 
   return (
     <Flex
+      as={Link}
+      to={getTicketLink(ticket.id)}
+      aria-current={isSelected ? "page" : undefined}
+      bgColor={isSelected ? "gray.200" : "white"}
       w="full"
       direction="row"
       alignItems="center"
@@ -44,12 +54,14 @@ export const TicketListItem: FC<TicketListItemProps> = (props) => {
       gap={2}
       cursor="pointer"
       onClick={handleClick}
-      _hover={{
-        bgColor: "gray.50",
-      }}
+      _hover={isSelected ? undefined : { bgColor: "gray.50" }}
     >
       <Flex h="full" alignSelf="flex-start">
-        <UserAvatar size="sm" bgColor="gray.200" user={opened_by} />
+        <UserAvatar
+          size="sm"
+          bgColor={isSelected ? "white" : "gray.200"}
+          user={opened_by}
+        />
       </Flex>
 
       <Flex w="full" direction="column" justifyContent="space-between" gap={1}>
@@ -62,14 +74,18 @@ export const TicketListItem: FC<TicketListItemProps> = (props) => {
         >
           <Text fontWeight="bold">#{marketplaceOrderId}</Text>
 
-          <Text fontSize="xs" color="gray" whiteSpace="nowrap">
-            {isToday
-              ? formatTimeFromDate(openedAt)
-              : formatDate(openedAt, true)}
+          <Text
+            fontSize="xs"
+            color={isSelected ? "gray.600" : "gray"}
+            whiteSpace="nowrap"
+          >
+            {isToday ? time : date}
           </Text>
         </Flex>
 
-        <Text fontSize="sm">{truncateText(description)}</Text>
+        <Text fontSize="sm" overflowWrap="anywhere">
+          {description}
+        </Text>
       </Flex>
     </Flex>
   )

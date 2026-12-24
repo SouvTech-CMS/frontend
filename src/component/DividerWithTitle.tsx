@@ -22,6 +22,7 @@ export const DividerWithTitle: FC<DividerWithTitleProps> = (props) => {
       <AbsoluteCenter w="full">
         <Flex w="full" direction="row" justifyContent="center">
           <Text
+            as="div"
             w="fit-content"
             bgColor="white"
             fontWeight="medium"

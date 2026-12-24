@@ -1,7 +1,7 @@
 import { Flex, Heading, Image, ThemeTypings } from "@chakra-ui/react"
 import { FC } from "react"
 
-import logoPath from "asset/logo/souvtech-cms-logo.svg"
+import logoPath from "asset/logo/souvtech-logo.svg"
 
 interface LogoProps {
   imageSize?: "xs" | "sm" | "md" | "lg"
@@ -24,10 +24,14 @@ export const Logo: FC<LogoProps> = (props) => {
       gap={gap}
     >
       <Flex w="full" justifyContent="center" alignItems="center">
-        <Image w={`logo.${logoSize}`} src={logoPath} alt="Logo" />
+        <Image
+          w={`logo.${logoSize}`}
+          src={logoPath}
+          alt={isCollapsed ? "SouvTech" : ""}
+        />
       </Flex>
 
-      {!isCollapsed && <Heading size={textSize}>SouvTech CMS</Heading>}
+      {!isCollapsed && <Heading size={textSize}>SouvTech</Heading>}
     </Flex>
   )
 }

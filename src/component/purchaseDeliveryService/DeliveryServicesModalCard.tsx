@@ -17,7 +17,7 @@ import { FC } from "react"
 import { FiTrash2 } from "react-icons/fi"
 import { PurchaseService } from "type/purchase/purchaseService"
 import { WithId } from "type/withId"
-import { numberWithCurrency } from "util/formatting"
+import { formatNumber, numberWithCurrency } from "util/formatting"
 
 interface DeliveryServicesModalCardProps {
   service: WithId<PurchaseService>
@@ -76,7 +76,7 @@ export const DeliveryServicesModalCard: FC<DeliveryServicesModalCardProps> = (
                 <Badge fontSize="sm">
                   <Flex justifyContent="space-between" gap={2}>
                     <Text>Amount: </Text>
-                    <Text>${service.total_amount}</Text>
+                    <Text>${formatNumber(service.total_amount)}</Text>
                   </Flex>
                 </Badge>
 
@@ -87,7 +87,7 @@ export const DeliveryServicesModalCard: FC<DeliveryServicesModalCardProps> = (
                       <Text>Discount: </Text>
                       <Text>
                         {isDiscountPercentage
-                          ? service.discount
+                          ? formatNumber(service.discount)
                           : numberWithCurrency(discountAsNumber)}
                       </Text>
                     </Flex>

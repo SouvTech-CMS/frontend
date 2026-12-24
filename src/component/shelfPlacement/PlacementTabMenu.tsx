@@ -4,6 +4,7 @@ import {
   MenuButton,
   MenuItem,
   MenuList,
+  Portal,
 } from "@chakra-ui/react"
 import { useUserPermissions } from "hook/useUserPermissions"
 import { FC } from "react"
@@ -17,7 +18,8 @@ interface PlacementTabMenuProps {
 export const PlacementTabMenu: FC<PlacementTabMenuProps> = (props) => {
   const { onEdit, onDelete } = props
 
-  const { canEditStorage, canDeleteShelvesPlacements } = useUserPermissions()
+  const { canEditShelvesPlacements, canDeleteShelvesPlacements } =
+    useUserPermissions()
 
   return (
     <Menu>
@@ -29,24 +31,26 @@ export const PlacementTabMenu: FC<PlacementTabMenuProps> = (props) => {
         variant="ghost"
       />
 
-      <MenuList>
-        <MenuItem
-          icon={<FiEdit />}
-          onClick={onEdit}
-          isDisabled={!canEditStorage}
-        >
-          Edit
-        </MenuItem>
+      <Portal>
+        <MenuList>
+          <MenuItem
+            icon={<FiEdit />}
+            onClick={onEdit}
+            isDisabled={!canEditShelvesPlacements}
+          >
+            Edit
+          </MenuItem>
 
-        <MenuItem
-          icon={<FiTrash2 />}
-          color="red"
-          onClick={onDelete}
-          isDisabled={!canDeleteShelvesPlacements}
-        >
-          Delete
-        </MenuItem>
-      </MenuList>
+          <MenuItem
+            icon={<FiTrash2 />}
+            color="red"
+            onClick={onDelete}
+            isDisabled={!canDeleteShelvesPlacements}
+          >
+            Delete
+          </MenuItem>
+        </MenuList>
+      </Portal>
     </Menu>
   )
 }

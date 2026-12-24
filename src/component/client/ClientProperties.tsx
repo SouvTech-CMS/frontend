@@ -6,6 +6,7 @@ import { FC } from "react"
 import { FullClient } from "type/client/client"
 import { Property } from "type/property"
 import { WithId } from "type/withId"
+import { formatNumber } from "util/formatting"
 
 interface ClientPropertiesProps {
   client: WithId<FullClient>
@@ -26,7 +27,7 @@ export const ClientProperties: FC<ClientPropertiesProps> = (props) => {
     },
     {
       name: "Orders Count",
-      value: ordersCount,
+      value: formatNumber(ordersCount),
     },
     {
       name: "Marketplace",

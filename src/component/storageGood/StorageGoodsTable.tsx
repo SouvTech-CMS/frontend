@@ -24,7 +24,11 @@ export const StorageGoodsTable: FC<StorageGoodsTableProps> = (props) => {
 
   return (
     <TableContainer w="full">
-      <Table w="full" variant="striped">
+      <Table
+        w="full"
+        variant="striped"
+        sx={{ "th:first-of-type, td:first-of-type": { w: "1%", pr: 1 } }}
+      >
         <Thead>
           <Tr>
             {tableColumns.map((column, index) => (
@@ -38,9 +42,9 @@ export const StorageGoodsTable: FC<StorageGoodsTableProps> = (props) => {
         </Thead>
 
         <Tbody>
-          {storageGoodsList?.map((goodWithStorages, index) => (
+          {storageGoodsList?.map((goodWithStorages) => (
             <StorageGoodRow
-              key={index}
+              key={goodWithStorages.id}
               storageGood={goodWithStorages}
               selectedShopId={selectedShopId}
             />

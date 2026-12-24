@@ -8,6 +8,7 @@ side-маршруты (`/auth`, `/noaccess`, `/maintenance`) → `UserContextPro
 (сайдбар + `Outlet` + `WorkShiftHeartbeat`: у гравёра с активной сменой раз в минуту
 `PUT /engraver/work_shift/heartbeat`, на 409 перечитывает `activeWorkShift`; без токена редирект на `/auth`; на каждой смене маршрута дёргает
 `GET /healthcheck`, при ошибке уводит на `/maintenance`).
+После входа `Auth` возвращает на исходный адрес с параметрами запроса и фрагментом.
 
 ## Маршруты и права (`src/configuration.tsx`)
 `configuration.sidebarItems` — массив маршрутов `{type: main|child|side, path, component,
@@ -41,8 +42,10 @@ permissions, icon, name}`. `permissions` не задан — доступно в
 `queryClient` с `refetchOnWindowFocus: false`, других дефолтов нет. Ключи: строки для списков
 (`ordersResponse`, `storageGoodsList`, `purchasesList`, `ticketsList`, `currentUser`,
 `usersList`…), кортежи для параметризованных (`["order", id]`, `["processingOrder", id]`,
-`["ticketMessages", ticketId]`, `["ticketsList", searchOrderId]`). Паттерн пагинированных
-таблиц: статичный ключ + `useEffect(() => refetch(), [offset, rowsPerPageCount, selectedShopId,
+`["ticket", ticketId]`, `["ticketMessages", ticketId]`, `["ticketsList", searchOrderId]`). В Orders ключ
+`["ordersResponse", isShowNoneGoodOrders, params]` учитывает фильтры, сортировку и страницу.
+`keepPreviousData` сохраняет строки до загрузки следующего результата.
+В остальных пагинированных таблицах обычно используется статичный ключ + `useEffect(() => refetch(), [offset, rowsPerPageCount, selectedShopId,
 sortField, sortDirection, searchFilter])`. Тикеты — единственный `useInfiniteQuery`
 (страницы по `TICKETS_PER_PAGE`, `getNextPageParam` по `count`).
 
@@ -53,7 +56,11 @@ sortField, sortDirection, searchFilter])`. Тикеты — единственн
 `file`→закупки и посылки; `comment`→**все запросы**; `order`→`ordersResponse`; `good`→`goodsResponse`;
 `user`/`role`→`currentUser`,`usersList`,`rolesList`; `storage`/`storage_good`→`purchaseDeliveriesList`,
 `storageGoodsList`,`storageActualInfo`; `production_info`→`goodsWithProductionInfoList`;
-`table_access`→`roleTableAccess`,`userTableAccessList`; `ticket`→`ticketsList`,`ticketMessages`.
+`table_access`→`roleTableAccess`,`userTableAccessList`; `ticket`→`ticketsList`,`ticket`,`ticketMessages`,
+`processingOrder`,`processingOrderByOrderId` (в том числе блокировка Copy).
+`storage_good_photo` вызывает `invalidateStorageGoodPhotos` для карточек и списков с фото.
+Ключи запросов файлов включают пользователя и ID вложения или версию фото.
+`useIsVisible` откладывает запрос до появления на экране, `useBlobUrl` освобождает URL.
 Новая очередь на бэке → добавить ветку здесь.
 
 ## Контексты (`src/context`)

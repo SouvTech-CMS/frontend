@@ -1,4 +1,4 @@
-import { Accordion, Grid, GridItem } from "@chakra-ui/react"
+import { Grid } from "@chakra-ui/react"
 import { NewShelfBtn } from "component/shelf/NewShelfBtn"
 import { ShelfWithGoodsCard } from "component/shelf/ShelfWithGoodsCard"
 import { useUserPermissions } from "hook/useUserPermissions"
@@ -7,30 +7,32 @@ import { PlacementWithShelvesWithStorageGoods } from "type/shelf/shelfPlacement"
 
 interface PlacementTabContentProps {
   placement: PlacementWithShelvesWithStorageGoods
+  placementsList: PlacementWithShelvesWithStorageGoods[]
 }
 
 export const PlacementTabContent: FC<PlacementTabContentProps> = (props) => {
-  const { placement } = props
+  const { placement, placementsList } = props
 
   const { canEditShelves } = useUserPermissions()
 
-  const shelvesList = placement.shelf
-
   return (
-    <Accordion w="full" allowMultiple>
-      <Grid w="full" templateColumns="repeat(8, 1fr)" gap={3}>
-        {canEditShelves && (
-          <GridItem>
-            <NewShelfBtn placement={placement} />
-          </GridItem>
-        )}
+    <Grid
+      w="full"
+      minW={0}
+      templateColumns="repeat(auto-fill, minmax(min(100%, 160px), 1fr))"
+      gap={3}
+    >
+      {canEditShelves && (
+        <NewShelfBtn placement={placement} placementsList={placementsList} />
+      )}
 
-        {shelvesList?.map((shelf, index) => (
-          <GridItem key={index}>
-            <ShelfWithGoodsCard placement={placement} shelfWithGoods={shelf} />
-          </GridItem>
-        ))}
-      </Grid>
-    </Accordion>
+      {placement.shelf?.map((shelf) => (
+        <ShelfWithGoodsCard
+          key={shelf.id}
+          placement={placement}
+          shelfWithGoods={shelf}
+        />
+      ))}
+    </Grid>
   )
 }

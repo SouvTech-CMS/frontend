@@ -14,7 +14,7 @@ import { getAllQuantityColors } from "api/storage/quantityColor"
 import { ModalBackgroundBlur } from "component/ModalBackgroundBlur"
 import { LoadingPage } from "component/page/LoadingPage"
 import { QuantityColorFields } from "component/storageGood/quantityColor/QuantityColorFields"
-import { FC, useEffect, useState } from "react"
+import { FC, Fragment, useEffect, useState } from "react"
 import { useQuery } from "react-query"
 import { useQuantityColorsBulkUpdateMutation } from "service/storage/quantityColor/quantityColor"
 import { ModalProps } from "type/modalProps"
@@ -154,17 +154,16 @@ export const QuantityColorsModal: FC<QuantityColorsModalProps> = (props) => {
 
             {!isQuantityColorsLoading && isQuantityColorsListExist && (
               <Flex direction="column" gap={5}>
-                {quantityColorsList?.map((quantityColor, index) => (
-                  <>
+                {quantityColorsList?.map((quantityColor) => (
+                  <Fragment key={quantityColor.index}>
                     <QuantityColorFields
-                      key={index}
                       prevQuantityColor={quantityColor}
                       onChange={handleChange}
                       onDelete={handleDelete}
                     />
 
                     <Divider />
-                  </>
+                  </Fragment>
                 ))}
               </Flex>
             )}

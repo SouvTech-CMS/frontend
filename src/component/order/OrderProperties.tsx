@@ -10,7 +10,12 @@ import { Order } from "type/order/order"
 import { Property } from "type/property"
 import { Shop } from "type/shop"
 import { WithId } from "type/withId"
-import { numberWithCurrency, roundNumber, stringToDate } from "util/formatting"
+import {
+  formatNumber,
+  numberWithCurrency,
+  roundNumber,
+  stringToDate,
+} from "util/formatting"
 
 interface OrderPropertiesProps {
   order: WithId<Order>
@@ -50,7 +55,7 @@ export const OrderProperties: FC<OrderPropertiesProps> = (props) => {
     // Quantity
     {
       name: "Quantity",
-      value: order.quantity,
+      value: formatNumber(order.quantity),
     },
     // Buyer Paid
     {

@@ -19,6 +19,7 @@ import { Link } from "react-router-dom"
 import { Storage } from "type/storage/storage"
 import { WithId } from "type/withId"
 import {
+  formatNumber,
   numberWithCurrency,
   roundNumber,
   timestampToDate,
@@ -124,7 +125,7 @@ export const StorageCard: FC<StorageCardProps> = (props) => {
                 Quantity:
               </Text>
 
-              <Text>{storage.quantity}</Text>
+              <Text>{formatNumber(storage.quantity)}</Text>
             </Flex>
 
             {/* In Box Quantity */}
@@ -133,7 +134,7 @@ export const StorageCard: FC<StorageCardProps> = (props) => {
                 Goods In Box Quantity:
               </Text>
 
-              <Text>{storage.in_box_quantity}</Text>
+              <Text>{formatNumber(storage.in_box_quantity)}</Text>
             </Flex>
 
             {/* Box Quantity */}
@@ -142,7 +143,7 @@ export const StorageCard: FC<StorageCardProps> = (props) => {
                 Boxes Quantity:
               </Text>
 
-              <Text>{storage.box_quantity}</Text>
+              <Text>{formatNumber(storage.box_quantity)}</Text>
             </Flex>
           </Flex>
         </CardBody>

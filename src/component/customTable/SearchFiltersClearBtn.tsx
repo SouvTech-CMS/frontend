@@ -1,4 +1,4 @@
-import { Button } from "@chakra-ui/react"
+import { Box, Button } from "@chakra-ui/react"
 import { useTableContext } from "context/table"
 
 interface SearchFiltersClearBtnProps {
@@ -21,10 +21,14 @@ export const SearchFiltersClearBtn = <
   return (
     <Button
       variant="secondary"
+      aria-label="Clear Search Filters"
       onClick={handleClearSearchFiltersClear}
       isLoading={isLoading}
     >
-      Clear Search Filters
+      Clear
+      <Box as="span" display={{ base: "none", xl: "inline" }} ml={1}>
+        Search Filters
+      </Box>
     </Button>
   )
 }

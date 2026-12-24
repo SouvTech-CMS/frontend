@@ -1,25 +1,16 @@
 import { Flex } from "@chakra-ui/react"
-import { GuideOpenBtn } from "component/guide/GuideOpenBtn"
+import { PageGuideContext } from "context/pageGuide"
 import { FCC } from "type/fcc"
-
-interface PageProps {
-  guideNotionPageId?: string
-}
+import { PageProps } from "type/page/page"
 
 export const Page: FCC<PageProps> = (props) => {
   const { children, guideNotionPageId } = props
 
-  const isGuideExists = guideNotionPageId?.trim() !== undefined
-
   return (
     <Flex h="full" w="full" direction="column" py={5} px={5} overflow="auto">
-      {children}
-
-      {isGuideExists && (
-        <Flex position="absolute" right={20} bottom={10}>
-          <GuideOpenBtn guideNotionPageId={guideNotionPageId} />
-        </Flex>
-      )}
+      <PageGuideContext.Provider value={guideNotionPageId?.trim()}>
+        {children}
+      </PageGuideContext.Provider>
     </Flex>
   )
 }

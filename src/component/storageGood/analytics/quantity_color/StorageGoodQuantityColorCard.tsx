@@ -5,6 +5,7 @@ import { FC } from "react"
 import { QuantityColor } from "type/storage/quantityColor/quantityColor"
 import { StorageGood } from "type/storage/storageGood"
 import { WithId } from "type/withId"
+import { formatNumber } from "util/formatting"
 
 interface StorageGoodQuantityColorCardProps {
   storageGood: WithId<StorageGood>
@@ -39,7 +40,7 @@ export const StorageGoodQuantityColorCard: FC<
 
       <Flex direction="row" alignItems="center" gap={2}>
         <Text fontWeight="bold" whiteSpace="nowrap">
-          Left: {quantity}
+          Left: {formatNumber(quantity)}
         </Text>
 
         <QuantityColorIcon quantityColor={quantityColor} />

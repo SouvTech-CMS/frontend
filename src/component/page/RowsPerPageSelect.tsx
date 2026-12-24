@@ -1,4 +1,5 @@
 import { ActionMeta, GroupBase, Select, SingleValue } from "chakra-react-select"
+import { compactSelectStyles } from "component/select/compactSelectStyles"
 import {
   INITIAL_ROWS_PER_PAGE,
   ROWS_PER_PAGE_SELECT_VARIANTS,
@@ -26,6 +27,7 @@ export const RowsPerPageSelect: FC<RowsPerPageSelectProps> = (props) => {
 
   return (
     <Select<SelectOption, false, GroupBase<SelectOption>>
+      chakraStyles={compactSelectStyles}
       options={ROWS_PER_PAGE_SELECT_VARIANTS?.map((rowsCount) => ({
         value: rowsCount,
         label: `${rowsCount} rows`,

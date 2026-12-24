@@ -14,6 +14,7 @@ import {
 import { ModalBackgroundBlur } from "component/ModalBackgroundBlur"
 import { SKUBadge } from "component/badge/SKUBadge"
 import { ProductionInfoModalInput } from "component/productionInfo/ProductionInfoModalInput"
+import { StorageGoodPhoto } from "component/storageGood/StorageGoodPhoto"
 import { useCommentInput } from "hook/useCommentInput"
 import { FC, useEffect, useState } from "react"
 import { useProductionInfoUpdateMutation } from "service/productionInfo/productionInfo"
@@ -114,6 +115,7 @@ export const ProductionInfoModal: FC<ProductionInfoModalProps> = (props) => {
               fontSize="lg"
               gap={2}
             >
+              <StorageGoodPhoto good={good} size={14} />
               <SKUBadge sku={good.uniquename} size="md" />
 
               <Text fontWeight="semibold">{good.name}</Text>

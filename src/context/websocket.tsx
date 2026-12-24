@@ -1,5 +1,6 @@
 import { queryClient } from "api/queryClient"
 import { createContext, useContext, useEffect } from "react"
+import { invalidateStorageGoodPhotos } from "service/storage/storageGood"
 import { FCC } from "type/fcc"
 import { getWebSocketBaseUrl } from "util/urls"
 
@@ -76,6 +77,10 @@ export const WebSocketContextProvider: FCC = (props) => {
             queryClient.invalidateQueries("storageActualInfo")
             break
 
+          case "storage_good_photo":
+            invalidateStorageGoodPhotos()
+            break
+
           case "production_info":
             queryClient.invalidateQueries("goodsWithProductionInfoList")
             break
@@ -86,7 +91,10 @@ export const WebSocketContextProvider: FCC = (props) => {
             break
 
           case "ticket":
+            queryClient.invalidateQueries("processingOrder")
+            queryClient.invalidateQueries("processingOrderByOrderId")
             queryClient.invalidateQueries("ticketsList")
+            queryClient.invalidateQueries("ticket")
             queryClient.invalidateQueries("ticketMessages")
             break
         }

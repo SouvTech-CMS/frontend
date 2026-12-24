@@ -1,5 +1,6 @@
 import { Flex, Text } from "@chakra-ui/react"
 import { FC } from "react"
+import { formatNumber } from "util/formatting"
 
 interface GoodQuantitiesTooltipContentProps {
   totalQuantity: number
@@ -13,8 +14,10 @@ export const GoodQuantitiesTooltipContent: FC<
 
   return (
     <Flex direction="column" gap={1}>
-      <Text color="white">In delivery QTY: {inDeliveryQuantity}</Text>
-      <Text color="white">Total QTY: {totalQuantity}</Text>
+      <Text color="white">
+        In delivery QTY: {formatNumber(inDeliveryQuantity)}
+      </Text>
+      <Text color="white">Total QTY: {formatNumber(totalQuantity)}</Text>
     </Flex>
   )
 }

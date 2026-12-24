@@ -14,6 +14,7 @@ import { Engraver } from "type/engraver/engraver"
 import { StorageGoodDefect } from "type/storage/storageGoodDefect"
 import { SupplierWithManagers } from "type/supplier/supplier"
 import { WithId } from "type/withId"
+import { formatNumber } from "util/formatting"
 
 interface StorageGoodDefectCardProps {
   defect?: WithId<StorageGoodDefect>
@@ -76,7 +77,7 @@ export const StorageGoodDefectCard: FC<StorageGoodDefectCardProps> = (
               Quantity:
             </Text>
 
-            <Text>{defect?.quantity}</Text>
+            <Text>{formatNumber(defect?.quantity)}</Text>
           </Flex>
 
           {/* Engraver or Supplier */}

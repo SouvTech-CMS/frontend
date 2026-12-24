@@ -13,6 +13,7 @@ import {
 import { getAllQuantityColors } from "api/storage/quantityColor"
 import { SKUBadge } from "component/badge/SKUBadge"
 import { ModalBackgroundBlur } from "component/ModalBackgroundBlur"
+import { StorageGoodPhoto } from "component/storageGood/StorageGoodPhoto"
 import { StorageGoodQuantityColorItem } from "component/storageGood/quantityColor/StorageGoodQuantityColorItem"
 import { FC, useEffect, useState } from "react"
 import { useQuery } from "react-query"
@@ -176,6 +177,7 @@ export const StorageGoodQuantityColorsModal: FC<
               alignItems="center"
               gap={2}
             >
+              <StorageGoodPhoto good={storageGood} />
               <SKUBadge sku={sku} />
 
               <Text>{name}</Text>

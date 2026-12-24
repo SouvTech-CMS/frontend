@@ -11,7 +11,7 @@ import {
 import { FC } from "react"
 import { IconType } from "react-icons"
 import { getIsIncreased, getPercent } from "util/analytics"
-import { numberWithCurrency, roundNumber } from "util/formatting"
+import { formatNumber, numberWithCurrency, roundNumber } from "util/formatting"
 
 interface ChartCardProps {
   icon?: IconType
@@ -75,7 +75,7 @@ export const ChartCard: FC<ChartCardProps> = (props) => {
         <StatNumber fontSize="xl" fontWeight="medium" whiteSpace="nowrap">
           {isPostfixExists && !!value ? (
             <>
-              {roundNumber(value)} {postfix}
+              {formatNumber(roundNumber(value))} {postfix}
             </>
           ) : (
             <>{numberWithCurrency(roundNumber(value)) || "No data"}</>
@@ -88,7 +88,7 @@ export const ChartCard: FC<ChartCardProps> = (props) => {
               <StatArrow type={isIncreased ? "increase" : "decrease"} />
             )}
             {/* {numberWithCurrency(roundNumber(diff))} */}
-            {Math.abs(roundNumber(diffInPercent))}%
+            {formatNumber(Math.abs(roundNumber(diffInPercent)))}%
           </StatHelpText>
         )}
       </Stat>

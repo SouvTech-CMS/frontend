@@ -34,6 +34,7 @@ export const Engraving = (props: PageProps) => {
     () => getProcessingOrderById(processingOrderId),
     {
       enabled: processingOrderId > 0,
+      refetchOnWindowFocus: true,
     },
   )
   const isProcessingOrderExists = !!processingOrder
@@ -42,10 +43,8 @@ export const Engraving = (props: PageProps) => {
   const isOrderHasTicket = !!ticket
 
   useEffect(() => {
-    if (isOrderHasTicket) {
-      setOpenedTicket(ticket)
-    }
-  }, [ticket, isOrderHasTicket])
+    setOpenedTicket(ticket)
+  }, [ticket, setOpenedTicket])
 
   return (
     <Page guideNotionPageId={guideNotionPageId}>

@@ -40,7 +40,7 @@ export const getFullStorageGoodsList = async (
 
 export const getGoodWithStoragesById = async (
   storageGoodId: number,
-): Promise<FullStorageGood> => {
+): Promise<WithId<FullStorageGood>> => {
   const { data: goodWithStorages } = await axiosClient.get(
     `/storage/good/id/${storageGoodId}`,
   )
@@ -48,9 +48,41 @@ export const getGoodWithStoragesById = async (
 }
 
 export const createStorageGood = async (body: StorageGoodCreate) => {
-  await axiosClient.post("/storage/good/", body)
+  const { data } = await axiosClient.post<WithId<StorageGood>>(
+    "/storage/good/",
+    body,
+  )
+  return data
 }
 
 export const updateStorageGood = async (body: StorageGoodUpdate) => {
-  await axiosClient.put("/storage/good/", body)
+  const { photo_id, ...storage_good } = body.storage_good
+  await axiosClient.put("/storage/good/", { ...body, storage_good })
+}
+
+export const getStorageGoodPhoto = async (
+  id: number,
+  photoId: string,
+  size?: number,
+  signal?: AbortSignal,
+) => {
+  const { data } = await axiosClient.get<Blob>(`/storage/good/${id}/photo`, {
+    params: { size, v: photoId },
+    responseType: "blob",
+    signal,
+  })
+  return data
+}
+
+export const uploadStorageGoodPhoto = async (photo: {
+  id: number
+  file: File
+}) => {
+  const body = new FormData()
+  body.append("file", photo.file)
+  const { data } = await axiosClient.put<{ photo_id: string }>(
+    `/storage/good/${photo.id}/photo`,
+    body,
+  )
+  return data
 }

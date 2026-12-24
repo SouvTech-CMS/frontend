@@ -14,6 +14,7 @@ import { useQuery } from "react-query"
 import { useParams } from "react-router-dom"
 import { PageProps } from "type/page/page"
 import { FullStorageGood } from "type/storage/storageGood"
+import { WithId } from "type/withId"
 
 type Params = {
   id: string
@@ -25,7 +26,7 @@ export const StorageGoodDetails = (props: PageProps) => {
   const { id } = useParams<Params>()
   const storageGoodId = Number(id)
 
-  const { data: storageGood, isLoading } = useQuery<FullStorageGood>(
+  const { data: storageGood, isLoading } = useQuery<WithId<FullStorageGood>>(
     ["goodWithStorages", storageGoodId],
     () => getGoodWithStoragesById(storageGoodId),
     {
@@ -48,7 +49,10 @@ export const StorageGoodDetails = (props: PageProps) => {
         <Flex direction="column" justifyContent="flex-start" gap={10}>
           {/* StorageGood Properties */}
           <Flex w="full" direction="row" justifyContent="space-between">
-            <StorageGoodProperties storageGood={storageGood} />
+            <StorageGoodProperties
+              key={storageGoodId}
+              storageGood={storageGood}
+            />
 
             <StorageGoodAnalyticsChart storageGoodId={storageGoodId} />
           </Flex>

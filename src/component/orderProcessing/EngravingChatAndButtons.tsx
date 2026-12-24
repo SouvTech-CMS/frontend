@@ -19,7 +19,13 @@ export const EngravingChatAndButtons: FC<EngravingChatAndButtonsProps> = (
   const { canReadTicketMessages } = useUserPermissions()
 
   return (
-    <Flex h="full" flex={1} direction="column" gap={2}>
+    <Flex
+      h="full"
+      minW={0}
+      flex={isForTickets ? 1.75 : 1}
+      direction="column"
+      gap={2}
+    >
       {!isForTickets && (
         <Buttons
           isOrderHasTicket={isOrderHasTicket}

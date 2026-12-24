@@ -31,6 +31,7 @@ import { useRoleTableAccessUpdateMutation } from "service/tableAccess/tableAcces
 import { RoleWithPermissions } from "type/role/role"
 import { RoleTableAccess } from "type/tableAccess/tableAccess"
 import { UserWithRolesAndShops } from "type/user"
+import { formatNumber } from "util/formatting"
 import { notify } from "util/toasts"
 
 const isSameList = (a: (number | string)[], b: (number | string)[]) =>
@@ -190,9 +191,9 @@ export const RoleDetails: FC<RoleDetailsProps> = (props) => {
           </Editable>
 
           <Text fontSize="sm" color="gray">
-            {employees.length}{" "}
+            {formatNumber(employees.length)}{" "}
             {employees.length === 1 ? "employee" : "employees"} ·{" "}
-            {permissionsIds.length} permissions
+            {formatNumber(permissionsIds.length)} permissions
           </Text>
         </Flex>
 
@@ -220,7 +221,7 @@ export const RoleDetails: FC<RoleDetailsProps> = (props) => {
         <TabList>
           <Tab>Permissions</Tab>
           <Tab>Table columns</Tab>
-          <Tab>Employees ({employees.length})</Tab>
+          <Tab>Employees ({formatNumber(employees.length)})</Tab>
         </TabList>
 
         <TabPanels>

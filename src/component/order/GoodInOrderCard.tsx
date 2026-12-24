@@ -12,7 +12,7 @@ import { useUserPermissions } from "hook/useUserPermissions"
 import { FC } from "react"
 import { GoodInOrder } from "type/order/good"
 import { WithId } from "type/withId"
-import { numberWithCurrency, roundNumber } from "util/formatting"
+import { formatNumber, numberWithCurrency, roundNumber } from "util/formatting"
 
 interface GoodInOrderCardProps {
   good: WithId<GoodInOrder>
@@ -71,7 +71,7 @@ export const GoodInOrderCard: FC<GoodInOrderCardProps> = (props) => {
               Quantity:
             </Text>
 
-            <Text>{good.quantity}</Text>
+            <Text>{formatNumber(good.quantity)}</Text>
           </Flex>
         </Flex>
       </CardBody>

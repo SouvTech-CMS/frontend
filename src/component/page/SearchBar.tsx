@@ -22,6 +22,7 @@ export const SearchBar: FC<SearchBarProps> = (props) => {
         {/* Search Query */}
         <Input
           bgColor="white"
+          _dark={{ color: "bodyText", _placeholder: { color: "gray.500" } }}
           placeholder="Search.."
           border="none"
           outline="none"
