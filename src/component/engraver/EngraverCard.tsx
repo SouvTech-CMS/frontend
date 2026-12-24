@@ -36,7 +36,12 @@ import {
 import { Engraver } from "type/engraver/engraver"
 import { OrderSearchFilter } from "type/order/order"
 import { WithId } from "type/withId"
-import { dateAsStringToDate, formatDate, formatTime } from "util/formatting"
+import {
+  dateAsStringToDate,
+  formatDate,
+  formatNumber,
+  formatTime,
+} from "util/formatting"
 
 interface EngraverCardProps {
   engraver: WithId<Engraver>
@@ -186,7 +191,7 @@ export const EngraverCard: FC<EngraverCardProps> = (props) => {
               <Flex alignItems="center">
                 <FiDollarSign />
 
-                <Text>{user.salary}</Text>
+                <Text>{formatNumber(user.salary)}</Text>
               </Flex>
             )}
 

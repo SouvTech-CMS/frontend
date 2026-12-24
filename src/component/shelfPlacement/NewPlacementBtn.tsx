@@ -14,7 +14,12 @@ export const NewPlacementBtn: FC = () => {
     <>
       <IconButton
         aria-label="create-shelf-placement-btn"
-        variant="newCard"
+        variant="outline"
+        border="2px dashed"
+        borderColor="currentColor"
+        borderRadius={10}
+        color="gray.400"
+        _hover={{ bg: "gray.200", color: "gray.500" }}
         size="lg"
         fontSize="x-large"
         icon={<FiPlus />}

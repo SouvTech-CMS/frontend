@@ -10,12 +10,13 @@ import { useQuery } from "react-query"
 import { useCustomTheme } from "theme"
 import { StorageGoodAnalyticsResponse } from "type/analytics/storageGood"
 import { OrderSearchFilter } from "type/order/order"
+import { formatChartCount } from "util/analytics"
 import { getColorsForItem } from "util/colors"
 import {
   getFirstCurrentMonthDateString,
   getLastCurrentMonthDateString,
 } from "util/dates"
-import { dateAsStringToDate, formatDate } from "util/formatting"
+import { dateAsStringToDate, formatDate, formatNumber } from "util/formatting"
 
 type LineChartData = ChartData<"line">
 type LineChartOptions = ChartOptions<"line">
@@ -27,6 +28,9 @@ const options: LineChartOptions = {
     intersect: false,
   },
   plugins: {
+    tooltip: {
+      callbacks: { label: formatChartCount },
+    },
     legend: {
       display: false,
     },
@@ -35,6 +39,7 @@ const options: LineChartOptions = {
     y: {
       ticks: {
         stepSize: 1,
+        callback: formatNumber,
       },
     },
   },
@@ -167,7 +172,7 @@ export const StorageGoodAnalyticsChart: FC<StorageGoodAnalyticsChartProps> = (
         alignItems="center"
       >
         <Text fontSize="xl" fontWeight="semibold">
-          Total count: {totalCount}
+          Total count: {formatNumber(totalCount)}
         </Text>
       </Flex>
     </ChartSection>

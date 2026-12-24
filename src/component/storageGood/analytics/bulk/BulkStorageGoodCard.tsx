@@ -1,11 +1,13 @@
 import { Button, Flex, Text, useDisclosure } from "@chakra-ui/react"
 import { SKUBadge } from "component/badge/SKUBadge"
+import { StorageGoodPhoto } from "component/storageGood/StorageGoodPhoto"
 import { BulkStorageGoodOrdersDrawer } from "component/storageGood/analytics/bulk/BulkStorageGoodOrdersDrawer"
 import { QuantityColorIcon } from "component/storageGood/quantityColor/QuantityColorIcon"
 import { FC } from "react"
 import { Order } from "type/order/order"
 import { StorageGoodWithQuantityColor } from "type/storage/storageGood"
 import { WithId } from "type/withId"
+import { formatNumber } from "util/formatting"
 
 interface BulkStorageGoodCardProps {
   storageGood: WithId<StorageGoodWithQuantityColor>
@@ -47,6 +49,7 @@ export const BulkStorageGoodCard: FC<BulkStorageGoodCardProps> = (props) => {
           gap={3}
         >
           <Flex direction="row" alignItems="center" gap={1}>
+            <StorageGoodPhoto good={storageGood} />
             <SKUBadge sku={sku} />
 
             <Text fontWeight="medium">{name}</Text>
@@ -55,7 +58,7 @@ export const BulkStorageGoodCard: FC<BulkStorageGoodCardProps> = (props) => {
           <Flex direction="column" alignItems="flex-end" gap={1}>
             <Flex direction="row" alignItems="center" gap={2}>
               <Text fontWeight="bold" whiteSpace="nowrap">
-                Left: {quantity}
+                Left: {formatNumber(quantity)}
               </Text>
 
               <QuantityColorIcon quantityColor={quantityColor} />
@@ -68,7 +71,7 @@ export const BulkStorageGoodCard: FC<BulkStorageGoodCardProps> = (props) => {
               fontWeight="medium"
               whiteSpace="nowrap"
             >
-              Was {ordersCount} orders
+              Was {formatNumber(ordersCount)} orders
             </Text>
           </Flex>
         </Flex>

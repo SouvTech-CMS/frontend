@@ -13,7 +13,7 @@ import { EngraverStorageGoodsErrorsDrawer } from "component/engraver/analytics/p
 import { Dispatch, FC, SetStateAction } from "react"
 import { FiMinus } from "react-icons/fi"
 import { EngraverProductivityAnalyticsItem } from "type/analytics/engraver"
-import { durationFromSeconds } from "util/formatting"
+import { durationFromSeconds, formatNumber } from "util/formatting"
 
 interface EngraverProductivityTableRowProps {
   engraverProductivity: EngraverProductivityAnalyticsItem
@@ -80,7 +80,7 @@ export const EngraverProductivityTableRow: FC<
         <Td>{engraverName}</Td>
         <Td>
           <Flex w="full" direction="row" alignItems="center" gap={2}>
-            <Text>{processedOrderCount} orders</Text>
+            <Text>{formatNumber(processedOrderCount)} orders</Text>
 
             <Button
               w="fit-content"
@@ -95,7 +95,7 @@ export const EngraverProductivityTableRow: FC<
         </Td>
         <Td>
           <Flex w="full" direction="row" alignItems="center" gap={2}>
-            <Text>{errorsCount} storage goods</Text>
+            <Text>{formatNumber(errorsCount)} storage goods</Text>
 
             <Button
               w="fit-content"

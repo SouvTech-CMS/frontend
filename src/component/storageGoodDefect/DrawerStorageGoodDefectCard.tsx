@@ -1,8 +1,10 @@
 import { Flex, Text } from "@chakra-ui/react"
 import { SKUBadge } from "component/badge/SKUBadge"
+import { StorageGoodPhoto } from "component/storageGood/StorageGoodPhoto"
 import { FC } from "react"
 import { StorageGoodDefectWithStorageGood } from "type/storage/storageGoodDefect"
 import { WithId } from "type/withId"
+import { formatNumber } from "util/formatting"
 
 interface DrawerStorageGoodDefectCardProps {
   storageGoodDefect: WithId<StorageGoodDefectWithStorageGood>
@@ -32,6 +34,7 @@ export const DrawerStorageGoodDefectCard: FC<
       gap={3}
     >
       <Flex w="full" maxW="75%" direction="row" alignItems="center" gap={1}>
+        <StorageGoodPhoto good={storage_good} />
         <SKUBadge sku={sku} />
 
         <Text fontWeight="medium">{name}</Text>
@@ -44,7 +47,7 @@ export const DrawerStorageGoodDefectCard: FC<
           textAlign="center"
           whiteSpace="nowrap"
         >
-          With Error: {quantityDefected}
+          With Error: {formatNumber(quantityDefected)}
         </Text>
 
         <Text
@@ -53,7 +56,7 @@ export const DrawerStorageGoodDefectCard: FC<
           textAlign="center"
           whiteSpace="nowrap"
         >
-          Left: {quantityInStorage}
+          Left: {formatNumber(quantityInStorage)}
         </Text>
       </Flex>
     </Flex>

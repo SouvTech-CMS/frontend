@@ -25,12 +25,11 @@ export const OrdersFilters: FC<OrdersFiltersProps> = (props) => {
   }
 
   return (
-    <Flex justifyContent="flex-start" alignItems="center" gap={5}>
-      {/* Shops Select */}
-      <ShopFilter handleShopSelect={handleShopSelect} />
-
-      {/* Date Range Select */}
-      <DatesFilter />
+    <Flex direction="column" alignItems="flex-start" gap={3}>
+      <Flex alignItems="center" gap={{ base: 2, xl: 5 }}>
+        <ShopFilter handleShopSelect={handleShopSelect} />
+        <DatesFilter />
+      </Flex>
 
       {/* Show None Good Order Checkbox */}
       <Checkbox

@@ -3,7 +3,7 @@ import { SKUBadge } from "component/badge/SKUBadge"
 import { FC } from "react"
 import { PurchaseDeliveryGood } from "type/purchaseDelivery/purchaseDeliveryGood"
 import { WithId } from "type/withId"
-import { numberWithCurrency, roundNumber } from "util/formatting"
+import { formatNumber, numberWithCurrency, roundNumber } from "util/formatting"
 
 interface PurchaseDeliveryGoodsModalCardProps {
   good: WithId<PurchaseDeliveryGood>
@@ -55,7 +55,7 @@ export const PurchaseDeliveryGoodsModalCard: FC<
 
             {/* Side Badges */}
             <Flex direction="column" gap={3}>
-              <Badge fontSize="sm">Quantity: {quantity}</Badge>
+              <Badge fontSize="sm">Quantity: {formatNumber(quantity)}</Badge>
               <Badge fontSize="sm">
                 Unit Price: {numberWithCurrency(itemPrice)}
               </Badge>

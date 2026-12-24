@@ -380,7 +380,7 @@ export const UserModal: FC<UserModalProps> = (props) => {
                     {rolesList?.map((role) => {
                       // ! Skip engraver role
                       if (role.name === "engraver") {
-                        return <></>
+                        return null
                       }
 
                       const isAdminRoleCheckboxDisabled =

@@ -20,7 +20,12 @@ export const TicketSearch: FC<TicketSearchProps> = (props) => {
       <InputGroup>
         <Input
           placeholder="Enter Order ID"
-          value={ticketOrderId}
+          value={ticketOrderId ?? ""}
+          _dark={{
+            color: "bodyText",
+            borderColor: "gray.200",
+            _placeholder: { color: "gray.500" },
+          }}
           onChange={handleChange}
         />
 

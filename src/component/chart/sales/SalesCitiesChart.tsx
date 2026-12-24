@@ -12,6 +12,7 @@ import {
   SalesAnalyticsResponse,
   SalesAnalyticsSeachFilter,
 } from "type/analytics/sales"
+import { formatChartCount } from "util/analytics"
 import { getColorsForItem } from "util/colors"
 import {
   getFirstCurrentMonthDateString,
@@ -28,6 +29,9 @@ const options: ChartOptionsType = {
     intersect: false,
   },
   plugins: {
+    tooltip: {
+      callbacks: { label: formatChartCount },
+    },
     legend: {
       position: "bottom",
       align: "center",
@@ -118,7 +122,7 @@ export const SalesCitiesChart: FC = () => {
             ({
               ...prevFilters,
               start_date: firstDate,
-            } as SalesAnalyticsRequest),
+            }) as SalesAnalyticsRequest,
         )
       }
 
@@ -131,7 +135,7 @@ export const SalesCitiesChart: FC = () => {
             ({
               ...prevFilters,
               end_date: lastDate,
-            } as SalesAnalyticsRequest),
+            }) as SalesAnalyticsRequest,
         )
       }
     },

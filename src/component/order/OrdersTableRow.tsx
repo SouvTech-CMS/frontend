@@ -8,7 +8,12 @@ import { FiExternalLink } from "react-icons/fi"
 import { Link } from "react-router-dom"
 import { Order } from "type/order/order"
 import { WithId } from "type/withId"
-import { numberWithCurrency, roundNumber, stringToDate } from "util/formatting"
+import {
+  formatNumber,
+  numberWithCurrency,
+  roundNumber,
+  stringToDate,
+} from "util/formatting"
 
 interface OrdersTableRowProps {
   order: WithId<Order>
@@ -51,7 +56,7 @@ export const OrdersTableRow: FC<OrdersTableRowProps> = (props) => {
 
       {/* Quantity */}
       <Td>
-        <Text>{order.quantity}</Text>
+        <Text>{formatNumber(order.quantity)}</Text>
       </Td>
 
       {/* Engraved By */}

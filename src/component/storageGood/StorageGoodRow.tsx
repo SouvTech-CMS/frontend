@@ -11,6 +11,7 @@ import { getStorageActualInfoByGoodId } from "api/storage/storage"
 import { ShelfBadge } from "component/badge/ShelfBadge"
 import { SKUBadge } from "component/badge/SKUBadge"
 import { TableTdSkeleton } from "component/customTable/TableTdSkeleton"
+import { StorageGoodPhotoCell } from "component/storageGood/StorageGoodPhotoCell"
 import { QuantityColorIcon } from "component/storageGood/quantityColor/QuantityColorIcon"
 import { StorageGoodQuantityColorsModal } from "component/storageGood/quantityColor/StorageGoodQuantityColorsModal"
 import { StorageGoodModal } from "component/storageGood/StorageGoodModal"
@@ -24,7 +25,7 @@ import { useStorageGoodUpdateMutation } from "service/storage/storageGood"
 import { StorageActualInfo } from "type/storage/storage"
 import { FullStorageGood, StorageGoodUpdate } from "type/storage/storageGood"
 import { WithId } from "type/withId"
-import { numberWithCurrency, roundNumber } from "util/formatting"
+import { formatNumber, numberWithCurrency, roundNumber } from "util/formatting"
 import { notify } from "util/toasts"
 
 interface StorageGoodRowProps {
@@ -144,6 +145,8 @@ export const StorageGoodRow: FC<StorageGoodRowProps> = (props) => {
           <Text>{goodId}</Text>
         </Td>
 
+        <StorageGoodPhotoCell good={good} />
+
         {/* SKU Segment Badge  */}
         <Td>
           <SKUBadge sku={sku} />
@@ -157,7 +160,7 @@ export const StorageGoodRow: FC<StorageGoodRowProps> = (props) => {
         {/* Total Quantity */}
         <Td>
           <Flex w="full" direction="row" alignItems="center" gap={2}>
-            <Text>{totalQuantity}</Text>
+            <Text>{formatNumber(totalQuantity)}</Text>
 
             {quantityColor && (
               <QuantityColorIcon quantityColor={quantityColor} />
@@ -177,7 +180,7 @@ export const StorageGoodRow: FC<StorageGoodRowProps> = (props) => {
         {/* Boxes Quantity */}
         <Td>
           <TableTdSkeleton isLoading={isLoadingActualInfo}>
-            <Text>{boxesQuantity}</Text>
+            <Text>{formatNumber(boxesQuantity)}</Text>
           </TableTdSkeleton>
         </Td>
 

@@ -11,10 +11,18 @@ interface ChartSectionProps extends FiltersPopoverProps, ContainerProps {
 }
 
 export const ChartSection: FCC<ChartSectionProps> = (props) => {
-  const { title, children } = props
+  const {
+    title,
+    children,
+    withDatesFilter,
+    withShopFilter,
+    withCountryFilter,
+    withStateFilter,
+    ...containerProps
+  } = props
 
   return (
-    <Container {...props}>
+    <Container {...containerProps}>
       {/* Header */}
       <Flex
         w="full"
@@ -31,7 +39,12 @@ export const ChartSection: FCC<ChartSectionProps> = (props) => {
         </Flex>
 
         {/* Filters */}
-        <FiltersPopover {...props} />
+        <FiltersPopover
+          withDatesFilter={withDatesFilter}
+          withShopFilter={withShopFilter}
+          withCountryFilter={withCountryFilter}
+          withStateFilter={withStateFilter}
+        />
       </Flex>
 
       {/* Chart */}

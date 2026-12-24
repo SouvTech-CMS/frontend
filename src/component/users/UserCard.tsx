@@ -26,6 +26,7 @@ import { RoleWithPermissions } from "type/role/role"
 import { Shop } from "type/shop"
 import { User } from "type/user"
 import { WithId } from "type/withId"
+import { formatNumber } from "util/formatting"
 
 interface UserCardProps {
   user: WithId<User>
@@ -127,7 +128,7 @@ export const UserCard: FC<UserCardProps> = (props) => {
               <Flex alignItems="center">
                 <FiDollarSign />
 
-                <Text>{user.salary}</Text>
+                <Text>{formatNumber(user.salary)}</Text>
               </Flex>
             )}
 

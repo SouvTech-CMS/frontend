@@ -6,7 +6,9 @@ import { Link } from "react-router-dom"
 export const PurchaseHistoryOpenBtn: FC = () => {
   return (
     <Link to="/purchases/history" target="_blank">
-      <Button leftIcon={<FiExternalLink />}>Open purchases history</Button>
+      <Button variant="secondary" bgColor="white" leftIcon={<FiExternalLink />}>
+        Open purchases history
+      </Button>
     </Link>
   )
 }

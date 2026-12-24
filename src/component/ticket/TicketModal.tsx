@@ -7,16 +7,20 @@ import {
   ModalContent,
   ModalFooter,
   ModalHeader,
-  Textarea,
 } from "@chakra-ui/react"
 import { ModalBackgroundBlur } from "component/ModalBackgroundBlur"
 import { OrderSelect } from "component/select/OrderSelect"
-import { useTicketsContext } from "context/tickets"
-import { ChangeEvent, FC, useEffect, useState } from "react"
+import {
+  emptyTicketDraft,
+  isTicketDraftEmpty,
+  TicketMessageEditor,
+} from "component/ticket/TicketMessageEditor"
+import { useTicketLink } from "context/tickets"
+import { FC, useEffect, useState } from "react"
+import { useNavigate } from "react-router-dom"
 import { useTicketCreateMutation } from "service/ticket/ticket"
 import { ModalProps } from "type/modalProps"
 import { Order } from "type/order/order"
-import { TicketCreate } from "type/ticket/ticket"
 import { WithId } from "type/withId"
 import { notify } from "util/toasts"
 
@@ -25,76 +29,74 @@ interface TicketModalProps extends ModalProps {}
 export const TicketModal: FC<TicketModalProps> = (props) => {
   const { isOpen, onClose } = props
 
-  const { setOpenedTicket } = useTicketsContext()
+  const getTicketLink = useTicketLink()
+  const navigate = useNavigate()
 
   const [order, setOrder] = useState<WithId<Order>>()
-  const [description, setDescription] = useState<string>()
+  const [draft, setDraft] = useState(emptyTicketDraft)
   const orderId = order?.id
   const marketplaceOrderId = order?.order_id
-
-  const isDescriptionInvalid = !description?.trim()
 
   const ticketCreateMutation = useTicketCreateMutation()
 
   const isLoading = ticketCreateMutation.isLoading
 
-  const isSaveBtnDisabled = isLoading || !orderId || isDescriptionInvalid
+  const isSaveBtnDisabled = isLoading || !orderId || isTicketDraftEmpty(draft)
 
-  const handleDescriptionChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
-    const value = e.target.value
-    setDescription(value)
-  }
-
-  const handleCreate = async () => {
-    if (!orderId) {
-      notify("Order is not selected", "error")
+  const handleCreate = () => {
+    if (!orderId || isSaveBtnDisabled) {
       return
     }
 
-    if (!description?.trim()) {
-      notify("Provide some info about the Order or problem with it", "error")
-      return
-    }
-
-    const body: TicketCreate = {
-      orderId: orderId,
-      description: description,
-    }
-
-    const ticket = await ticketCreateMutation.mutateAsync(body)
-
-    setOpenedTicket(ticket)
-
-    notify(
-      `Ticket for Order #${marketplaceOrderId} was created successfully`,
-      "success",
+    ticketCreateMutation.mutate(
+      { orderId, ...draft },
+      {
+        onSuccess: (ticket) => {
+          navigate(getTicketLink(ticket.id))
+          notify(
+            `Ticket for Order #${marketplaceOrderId} was created successfully`,
+            "success",
+          )
+          onClose()
+        },
+      },
     )
-    onClose()
   }
 
   useEffect(() => {
     setOrder(undefined)
+    setDraft(emptyTicketDraft)
   }, [isOpen])
 
   return (
-    <Modal size="lg" isOpen={isOpen} onClose={onClose} isCentered>
+    <Modal
+      size="lg"
+      isOpen={isOpen}
+      onClose={onClose}
+      closeOnEsc={!isLoading}
+      closeOnOverlayClick={!isLoading}
+      scrollBehavior="inside"
+      isCentered
+    >
       <ModalBackgroundBlur />
 
       <ModalContent>
         <ModalHeader>New Ticket</ModalHeader>
-        <ModalCloseButton />
+        <ModalCloseButton isDisabled={isLoading} />
 
         <ModalBody>
           <Flex w="full" direction="column" gap={5}>
             {/* Order Select */}
-            <OrderSelect selectedValue={order} onSelect={setOrder} />
+            <OrderSelect
+              selectedValue={order}
+              onSelect={isLoading ? () => undefined : setOrder}
+            />
 
             {/* Order Problem */}
-            <Textarea
-              placeholder="Provide some info about the Order or problem with it"
-              value={description}
-              onChange={handleDescriptionChange}
-              isInvalid={isDescriptionInvalid}
+            <TicketMessageEditor
+              draft={draft}
+              onChange={setDraft}
+              isLoading={isLoading}
             />
           </Flex>
         </ModalBody>
@@ -115,7 +117,11 @@ export const TicketModal: FC<TicketModalProps> = (props) => {
               Save
             </Button>
 
-            <Button variant="secondary" onClick={onClose}>
+            <Button
+              variant="secondary"
+              onClick={onClose}
+              isDisabled={isLoading}
+            >
               Close
             </Button>
           </Flex>

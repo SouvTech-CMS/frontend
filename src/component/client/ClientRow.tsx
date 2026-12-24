@@ -6,6 +6,7 @@ import { FiExternalLink } from "react-icons/fi"
 import { Link } from "react-router-dom"
 import { FullClient } from "type/client/client"
 import { WithId } from "type/withId"
+import { formatNumber } from "util/formatting"
 
 interface ClientRowProps {
   client: WithId<FullClient>
@@ -35,7 +36,7 @@ export const ClientRow: FC<ClientRowProps> = (props) => {
 
         {/* Orders Count */}
         <Td>
-          <Text>{ordersCount}</Text>
+          <Text>{formatNumber(ordersCount)}</Text>
         </Td>
 
         {/* Shops */}

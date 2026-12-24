@@ -20,6 +20,7 @@ export const Tickets = (props: PageProps) => {
   const { guideNotionPageId } = props
 
   const {
+    hasTicketParam,
     isOpenedTicketExists,
     openedTicketProcessingOrder,
     isOpenedTicketProcessingOrderExists,
@@ -89,16 +90,24 @@ export const Tickets = (props: PageProps) => {
           />
         </Flex>
 
-        <Flex flex={3}>
+        <Flex flex={3} minW={0}>
           {isProcessingOrderLoading && <LoadingPage />}
 
-          {!isOpenedTicketExists && !isProcessingOrderLoading && (
-            <Flex h="full" w="full" justifyContent="center" alignItems="center">
-              <Text fontSize="xl" color="hint">
-                Select ticket to view Order details and messages
-              </Text>
-            </Flex>
-          )}
+          {!isOpenedTicketProcessingOrderExists &&
+            !isProcessingOrderLoading && (
+              <Flex
+                h="full"
+                w="full"
+                justifyContent="center"
+                alignItems="center"
+              >
+                <Text fontSize="xl" color="hint">
+                  {hasTicketParam
+                    ? "Ticket not found or unavailable"
+                    : "Select ticket to view Order details and messages"}
+                </Text>
+              </Flex>
+            )}
 
           {isOpenedTicketExists &&
             isOpenedTicketProcessingOrderExists &&

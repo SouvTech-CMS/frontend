@@ -7,6 +7,7 @@ import {
   FiChevronsLeft,
   FiChevronsRight,
 } from "react-icons/fi"
+import { formatNumber } from "util/formatting"
 import { getPagesCount } from "util/totalPages"
 
 interface PaginationProps {
@@ -99,7 +100,7 @@ export const Pagination: FC<PaginationProps> = (props) => {
           onClick={() => handlePageChange(page)}
           isDisabled={isLoading}
         >
-          {page + 1}
+          {formatNumber(page + 1)}
         </Button>
       ))}
 

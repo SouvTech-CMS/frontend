@@ -1,6 +1,7 @@
-import { Flex, Text, TypographyProps } from "@chakra-ui/react"
+import { Button, Center, Flex, TypographyProps } from "@chakra-ui/react"
 import { CollapseBtn } from "component/CollapseBtn"
 import { useState } from "react"
+import { FiChevronDown, FiChevronUp } from "react-icons/fi"
 import { FCC } from "type/fcc"
 
 interface ToggleContainerProps {
@@ -27,23 +28,41 @@ export const ToggleContainer: FCC<ToggleContainerProps> = (props) => {
 
   return (
     <Flex w="full" direction="column" gap={2}>
-      {/* Toggle Btn with Title */}
-      <Flex w="full" direction="row" alignItems="center" gap={1}>
-        <CollapseBtn
+      {isStringTitle ? (
+        <Button
+          variant="ghost"
           size="sm"
-          isExpanded={isExpanded}
-          setIsExpanded={setIsExpanded}
+          alignSelf="flex-start"
+          maxW="full"
+          h="auto"
+          whiteSpace="normal"
+          textAlign="left"
+          pl={1.5}
+          gap={1}
+          color="inherit"
+          fontSize={fontSize}
+          fontWeight={fontWeight}
+          _focusVisible={{ boxShadow: "none", textDecoration: "underline" }}
+          aria-expanded={isExpanded}
           isDisabled={isDisabled}
-        />
-
-        {isStringTitle ? (
-          <Text fontSize={fontSize} fontWeight={fontWeight}>
-            {title}
-          </Text>
-        ) : (
-          title
-        )}
-      </Flex>
+          onClick={() => setIsExpanded((expanded) => !expanded)}
+        >
+          <Center as="span" h={8} flexShrink={0} fontSize="xl">
+            {isExpanded ? <FiChevronUp /> : <FiChevronDown />}
+          </Center>
+          {title}
+        </Button>
+      ) : (
+        <Flex alignItems="center" gap={1}>
+          <CollapseBtn
+            size="sm"
+            isExpanded={isExpanded}
+            setIsExpanded={setIsExpanded}
+            isDisabled={isDisabled}
+          />
+          {title}
+        </Flex>
+      )}
 
       {/* Hideable Content */}
       {isExpanded && children}

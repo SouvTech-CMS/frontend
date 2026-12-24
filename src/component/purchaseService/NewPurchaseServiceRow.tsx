@@ -3,7 +3,7 @@ import { NewPurchaseServiceModal } from "component/purchaseService/NewPurchaseSe
 import { NewPurchaseServiceRowMenu } from "component/purchaseService/NewPurchaseServiceRowMenu"
 import { FC } from "react"
 import { PurchaseService } from "type/purchase/purchaseService"
-import { numberWithCurrency } from "util/formatting"
+import { formatNumber, numberWithCurrency } from "util/formatting"
 
 interface NewPurchaseServiceRowProps {
   service: PurchaseService
@@ -53,7 +53,7 @@ export const NewPurchaseServiceRow: FC<NewPurchaseServiceRowProps> = (
           {isDiscountExists && (
             <Text>
               {isDiscountPercentage
-                ? service.discount
+                ? formatNumber(service.discount)
                 : numberWithCurrency(discountAsNumber)}
             </Text>
           )}

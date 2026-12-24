@@ -3,7 +3,7 @@ import { NewPurchaseGoodModal } from "component/purchaseGood/NewPurchaseGoodModa
 import { NewPurchaseGoodRowMenu } from "component/purchaseGood/NewPurchaseGoodRowMenu"
 import { FC } from "react"
 import { PurchaseGood } from "type/purchase/purchaseGood"
-import { numberWithCurrency } from "util/formatting"
+import { formatNumber, numberWithCurrency } from "util/formatting"
 
 interface NewPurchaseGoodRowProps {
   good: PurchaseGood
@@ -48,7 +48,7 @@ export const NewPurchaseGoodRow: FC<NewPurchaseGoodRowProps> = (props) => {
 
         {/* Quantity */}
         <Td>
-          <Text>{good.quantity}</Text>
+          <Text>{formatNumber(good.quantity)}</Text>
         </Td>
 
         {/* Total Amount */}
@@ -61,7 +61,7 @@ export const NewPurchaseGoodRow: FC<NewPurchaseGoodRowProps> = (props) => {
           {isDiscountExists && (
             <Text>
               {isDiscountPercentage
-                ? good.discount
+                ? formatNumber(good.discount)
                 : numberWithCurrency(discountAsNumber)}
             </Text>
           )}

@@ -1,22 +1,19 @@
 import {
-  AccordionButton,
-  AccordionIcon,
-  AccordionItem,
   Badge,
+  Button,
+  Drawer,
   Flex,
   Text,
   useDisclosure,
 } from "@chakra-ui/react"
-import { ShelfCardMenu } from "component/shelf/ShelfCardMenu"
-import { ShelfDeleteModal } from "component/shelf/ShelfDeleteModal"
-import { ShelfGoodsList } from "component/shelf/ShelfGoodsList"
-import { ShelfModal } from "component/shelf/ShelfModal"
-import { useUserPermissions } from "hook/useUserPermissions"
+import { ModalBackgroundBlur } from "component/ModalBackgroundBlur"
+import { ShelfDrawerContent } from "component/shelf/ShelfDrawerContent"
 import { FC } from "react"
+import { FiChevronRight } from "react-icons/fi"
 import { ShelfWithStorageGoods } from "type/shelf/shelf"
 import { ShelfPlacement } from "type/shelf/shelfPlacement"
 import { WithId } from "type/withId"
-import { getShelfFullCode } from "util/shelf"
+import { combineShelfWithPlacementCode } from "util/shelf"
 
 interface ShelfWithGoodsCardProps {
   placement: WithId<ShelfPlacement>
@@ -25,118 +22,59 @@ interface ShelfWithGoodsCardProps {
 
 export const ShelfWithGoodsCard: FC<ShelfWithGoodsCardProps> = (props) => {
   const { placement, shelfWithGoods } = props
+  const { isOpen, onOpen, onClose } = useDisclosure()
 
-  const { canEditShelves } = useUserPermissions()
-
-  const { shelf_placement, storage_goods, ...shelf } = shelfWithGoods
-
-  shelfWithGoods.shelf_placement = placement
-  const fullCode = getShelfFullCode(shelfWithGoods)
-
-  const goodsList = shelfWithGoods.storage_goods
-
-  const totalQuantity = goodsList?.reduce(
+  const fullCode = combineShelfWithPlacementCode(
+    placement.name_hash,
+    shelfWithGoods.name,
+  )
+  const totalQuantity = shelfWithGoods.storage_goods?.reduce(
     (total, good) => total + good.quantity,
     0,
   )
 
-  const isQuantityZero = totalQuantity === 0
-  const isShelfEmpty = goodsList?.length === 0
-
-  const {
-    isOpen: isShelfUpdateModalOpen,
-    onOpen: onShelfUpdateModalOpen,
-    onClose: onShelfUpdateModalClose,
-  } = useDisclosure()
-
-  const {
-    isOpen: isShelfDeleteModalOpen,
-    onOpen: onShelfDeleteModalOpen,
-    onClose: onShelfDeleteModalClose,
-  } = useDisclosure()
-
   return (
     <>
-      <AccordionItem w="full" p={0} border="none">
-        {({ isExpanded }) => (
-          <Flex
-            w="full"
-            direction="column"
-            bgColor="gray.100"
-            px={2}
-            py={3}
-            borderRadius={10}
-            gap={3}
-          >
-            <Flex w="full" direction="row" alignItems="center" gap={2}>
-              <Flex w="full" direction="row" alignItems="center" gap={1}>
-                {/* Collapse Btn */}
-                <AccordionButton w="fit-content" p={1} borderRadius={5}>
-                  <AccordionIcon />
-                </AccordionButton>
+      <Button
+        w="full"
+        h={14}
+        minW={0}
+        px={3}
+        gap={2}
+        bgColor="gray.100"
+        variant="newCard"
+        borderRadius={10}
+        fontSize="lg"
+        fontWeight="bold"
+        title={fullCode}
+        aria-haspopup="dialog"
+        onClick={onOpen}
+      >
+        <Flex as="span" direction="column" flex={1} minW={0} gap={1}>
+          <Text as="span" textAlign="left" isTruncated>
+            {fullCode}
+          </Text>
+          {totalQuantity === 0 && (
+            <Badge
+              alignSelf="start"
+              colorScheme="green"
+              _dark={{ bg: "green.100", color: "green.800" }}
+            >
+              Empty
+            </Badge>
+          )}
+        </Flex>
+        <FiChevronRight />
+      </Button>
 
-                {/* Shelf Name */}
-                <Text
-                  w="full"
-                  fontSize="xl"
-                  fontWeight="bold"
-                  whiteSpace="nowrap"
-                >
-                  {fullCode}
-                </Text>
-              </Flex>
-
-              {/* Empty Badge */}
-              {isQuantityZero && (
-                <Badge w="fit-content" colorScheme="green">
-                  Empty
-                </Badge>
-              )}
-
-              {canEditShelves && (
-                <ShelfCardMenu
-                  onEdit={onShelfUpdateModalOpen}
-                  onDelete={onShelfDeleteModalOpen}
-                />
-              )}
-            </Flex>
-
-            {/* Storage Goods List */}
-            {isExpanded && (
-              <Flex w="full" direction="column" gap={2}>
-                {goodsList?.map((good, index) => (
-                  <ShelfGoodsList key={index} good={good} />
-                ))}
-
-                {isShelfEmpty && (
-                  <Flex px={5} py={2}>
-                    <Text fontSize="sm" color="gray" textAlign="center">
-                      No Storage Goods on Shelf
-                    </Text>
-                  </Flex>
-                )}
-              </Flex>
-            )}
-          </Flex>
-        )}
-      </AccordionItem>
-
-      {/* Modals */}
-      <>
-        <ShelfModal
+      <Drawer size="sm" placement="right" isOpen={isOpen} onClose={onClose}>
+        <ModalBackgroundBlur />
+        <ShelfDrawerContent
           placement={placement}
-          prevShelf={shelf}
-          isOpen={isShelfUpdateModalOpen}
-          onClose={onShelfUpdateModalClose}
+          shelfWithGoods={shelfWithGoods}
+          fullCode={fullCode}
         />
-
-        <ShelfDeleteModal
-          placement={placement}
-          shelf={shelf}
-          isOpen={isShelfDeleteModalOpen}
-          onClose={onShelfDeleteModalClose}
-        />
-      </>
+      </Drawer>
     </>
   )
 }

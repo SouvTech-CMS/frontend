@@ -1,3 +1,4 @@
+import { Flex } from "@chakra-ui/react"
 import { getFullStorageGoodsList } from "api/storage/storageGood"
 import {
   ActionMeta,
@@ -6,6 +7,7 @@ import {
   Select,
   SingleValue,
 } from "chakra-react-select"
+import { StorageGoodPhoto } from "component/storageGood/StorageGoodPhoto"
 import { FC } from "react"
 import { useQuery } from "react-query"
 import { ApiResponse } from "type/api/apiResponse"
@@ -60,32 +62,35 @@ export const StorageGoodSelect: FC<StorageGoodSelectProps> = (props) => {
   const isLoading = isDisabled || isStorageGoodsLoading
 
   return (
-    <Select<SelectOption, false, GroupBase<SelectOption>>
-      chakraStyles={selectStyles}
-      placeholder="Select storage good"
-      options={storageGoodsList?.map((storageGood) => ({
-        value: storageGood.id,
-        // TODO: try to show SKU badge instead of just text
-        // label: (
-        //   <Flex direction="row" alignItems="center" gap={1}>
-        //     <SKUBadge sku={storageGood.uniquename} />
-        //     <Text>{storageGood.name}</Text>
-        //   </Flex>
-        // ),
-        label: `${storageGood.uniquename} - ${storageGood.name}`,
-      }))}
-      value={
-        isSelectedStorageGoodExists
-          ? {
-              value: storageGood.id,
-              label: `${storageGood.uniquename} - ${storageGood.name}`,
-            }
-          : null
-      }
-      onChange={handleSelect}
-      isSearchable
-      isInvalid={isSelectedStorageGoodInvalid}
-      isDisabled={isLoading}
-    />
+    <Flex w="full" gap={2} alignItems="center">
+      {storageGood && <StorageGoodPhoto good={storageGood} />}
+      <Select<SelectOption, false, GroupBase<SelectOption>>
+        chakraStyles={selectStyles}
+        placeholder="Select storage good"
+        options={storageGoodsList?.map((storageGood) => ({
+          value: storageGood.id,
+          // TODO: try to show SKU badge instead of just text
+          // label: (
+          //   <Flex direction="row" alignItems="center" gap={1}>
+          //     <SKUBadge sku={storageGood.uniquename} />
+          //     <Text>{storageGood.name}</Text>
+          //   </Flex>
+          // ),
+          label: `${storageGood.uniquename} - ${storageGood.name}`,
+        }))}
+        value={
+          isSelectedStorageGoodExists
+            ? {
+                value: storageGood.id,
+                label: `${storageGood.uniquename} - ${storageGood.name}`,
+              }
+            : null
+        }
+        onChange={handleSelect}
+        isSearchable
+        isInvalid={isSelectedStorageGoodInvalid}
+        isDisabled={isLoading}
+      />
+    </Flex>
   )
 }

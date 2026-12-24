@@ -1,6 +1,7 @@
 import { Divider, Flex, Text } from "@chakra-ui/react"
 import { SKUBadge } from "component/badge/SKUBadge"
 import { MarketplaceGoodListingLink } from "component/good/MarketplaceGoodListingLink"
+import { PersonalizationCopyButton } from "component/orderProcessing/PersonalizationCopyButton"
 import { ProcessingStorageGood } from "component/orderProcessing/ProcessingStorageGood"
 import { ToggleContainer } from "component/ToggleContainer"
 import { decode } from "he"
@@ -11,14 +12,16 @@ import {
   parseEngravingInfoStr,
   PERSONALIZATION_PARAM,
 } from "util/engravingInfo"
+import { formatNumber } from "util/formatting"
 
 interface ProcessingGoodProps {
+  hasTicketComments: boolean
   goodsList: WithId<GoodWithDetailedStorageGoods>[]
   goodDetails: WithId<GoodDetails>
 }
 
 export const ProcessingGood: FC<ProcessingGoodProps> = (props) => {
-  const { goodsList, goodDetails } = props
+  const { goodsList, goodDetails, hasTicketComments } = props
 
   const goodId = goodDetails.good_id
   const foundGood = goodsList?.find((good) => good.id === goodId)
@@ -38,8 +41,7 @@ export const ProcessingGood: FC<ProcessingGoodProps> = (props) => {
   const engravingPersonalization = engravingInfo?.find(
     ([key]) => key === PERSONALIZATION_PARAM,
   )
-  const isEngravingPersonalizationExists =
-    !!engravingPersonalization && engravingPersonalization.length === 2
+  const personalization = decode(engravingPersonalization?.[1] ?? "")
 
   // Exclude personalization from engravingInfo for display
   const filteredEngravingInfo = engravingInfo?.filter(
@@ -75,7 +77,9 @@ export const ProcessingGood: FC<ProcessingGoodProps> = (props) => {
           </MarketplaceGoodListingLink>
 
           {/* Quantity */}
-          <Text fontWeight="semibold">Quantity: {quantityForEngraving}</Text>
+          <Text fontWeight="semibold">
+            Quantity: {formatNumber(quantityForEngraving)}
+          </Text>
 
           {/* Storage Goods Toggle */}
           <ToggleContainer
@@ -83,7 +87,7 @@ export const ProcessingGood: FC<ProcessingGoodProps> = (props) => {
             fontSize="lg"
             fontWeight="medium"
           >
-            <Flex w="full" direction="column" ml={10} gap={2}>
+            <Flex direction="column" w="full" gap={2}>
               {storage_goods?.map((storageGoodDetails, index) => (
                 <ProcessingStorageGood
                   key={index}
@@ -113,22 +117,36 @@ export const ProcessingGood: FC<ProcessingGoodProps> = (props) => {
           ))}
 
           {/* Engraving Personalization */}
-          {isEngravingPersonalizationExists && (
+          {engravingPersonalization && (
             <Flex w="full" direction="column" gap={1}>
               <Text fontWeight="bold">
                 {decode(engravingPersonalization[0])}:
               </Text>
-
               <Flex
-                bgColor="appLayout"
-                w="fit-content"
-                px={3}
-                py={2}
-                borderRadius="md"
+                w="full"
+                align="flex-start"
+                gap={3}
+                bg="gray.50"
+                borderWidth={1}
+                borderColor="thinBorder"
+                borderRadius="lg"
+                p={3}
               >
-                <Text whiteSpace="pre-wrap">
-                  {decode(engravingPersonalization[1])}
+                <Text
+                  flex={1}
+                  minW={0}
+                  whiteSpace="pre-wrap"
+                  overflowWrap="anywhere"
+                  userSelect="text"
+                >
+                  {personalization}
                 </Text>
+                {personalization.trim() && (
+                  <PersonalizationCopyButton
+                    text={personalization}
+                    hasTicketComments={hasTicketComments}
+                  />
+                )}
               </Flex>
             </Flex>
           )}

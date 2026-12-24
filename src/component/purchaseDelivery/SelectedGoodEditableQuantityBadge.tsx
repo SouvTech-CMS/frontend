@@ -10,6 +10,7 @@ import {
 import { FiCheck, FiEdit2 } from "react-icons/fi"
 import { PurchaseGood } from "type/purchase/purchaseGood"
 import { WithId } from "type/withId"
+import { formatNumber } from "util/formatting"
 
 interface SelectedGoodEditableQuantityBadgeProps {
   good: WithId<PurchaseGood>
@@ -103,7 +104,7 @@ export const SelectedGoodEditableQuantityBadge: FC<
 
   return (
     <Flex alignItems="center" gap={1}>
-      <Badge fontSize="sm">Quantity: {newQuantity}</Badge>
+      <Badge fontSize="sm">Quantity: {formatNumber(newQuantity)}</Badge>
 
       {/* Edit Btn */}
       <IconButton

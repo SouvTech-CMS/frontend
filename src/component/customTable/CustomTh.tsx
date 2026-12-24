@@ -40,6 +40,10 @@ export const CustomTh: FC<CustomThProps> = (props) => {
     return <Th></Th>
   }
 
+  if (column.param === "photo_id") {
+    return <Th aria-label={column.name} p={0} />
+  }
+
   const { name, param, isSortable = false, isSearchable = false } = column
 
   const handlePopoverClose = () => {
@@ -68,7 +72,6 @@ export const CustomTh: FC<CustomThProps> = (props) => {
   }
 
   const getSortBtnIcon = () => {
-    initialRef.current?.click()
     if (sortField !== param) {
       return <LuArrowUpDown />
     }

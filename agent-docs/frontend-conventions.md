@@ -9,12 +9,18 @@
   вместо CSS. Хуки начинаются с `use`, без `any`.
 - Prettier: 2 пробела, без точек с запятой, двойные кавычки, `printWidth 80`, trailing commas.
   Комментарии `// NOTE:` (почему), `// TODO:`, `// FIX:`.
+- В `App` для кнопок и ссылок фокус с клавиатуры отмечен подчёркиванием, у кнопок
+  с иконками — нижней линией. Поля ввода сохраняют стандартную обводку Chakra.
 
 ## Данные
+- Для отображения количеств используй `formatNumber` из `util/formatting.ts`, для сумм
+  — `numberWithCurrency`. Пробелы отделяют тысячи в целой части. В графиках подписи
+  форматирует `formatChartCount` из `util/analytics.ts`. ID, SKU, значения полей ввода,
+  вычисления и данные запросов оставляй в исходном виде.
 - Даты приходят строками: `order.date` как `d.M.yyyy`, остальное ISO. Инструменты —
   `util/formatting.ts` (`dateAsStringToDate(str, isUTC)`, `formatDate`, `stringToDate`,
   `dateToDateAsString`, `timestampToDate`…) и `util/dates.ts`. Бэкенд хранит UTC, клиент в
-  America/Chicago; целевой формат для клиента `MM/DD/YYYY`, 12-часовое время (CMS-задача).
+  America/Chicago; целевой формат для клиента `MM/DD/YYYY`, 12-часовое время.
 - `WithId<T>` вместо `id` в базовых типах; `ApiRequest<Filter>`/`ApiResponse<T>` для запросов.
 - Пагинация: `INITIAL_ROWS_PER_PAGE=10`, варианты `[10, 50, 100]`, `TICKETS_PER_PAGE=20`
   (`constant/tables.ts`); `offset = currentPage * rowsPerPageCount`.
@@ -43,7 +49,7 @@ npx prettier --check <изменённые файлы>
 ## Ловушки
 - Статичные query-ключи + ручной `refetch()` в таблицах: при добавлении параметра не забудь
   его в зависимости `useEffect`, иначе данные не обновятся.
-- `PurchasesHistory` использует ключ `ordersResponse` (как `Orders`).
+- `PurchasesHistory` использует строковый ключ `ordersResponse`. Для `Orders` сохраняй составной ключ с параметрами, чтобы данные двух таблиц не смешивались.
 - WS-инвалидация `comment` сбрасывает все запросы; соединение не переподключается.
 - `TicketsPanel` скрывает поиск, пока `isLoading` — для поисковых запросов держи
   `keepPreviousData`, иначе инпут размонтируется.
